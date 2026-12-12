@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(fonts/Poppins-Light.ttf);font-weight:300}
+@font-face{font-family:P;src:url(fonts/Poppins-Regular.ttf);font-weight:400}
+@font-face{font-family:P;src:url(fonts/Poppins-Medium.ttf);font-weight:500}
+@font-face{font-family:P;src:url(fonts/Poppins-Bold.ttf);font-weight:700}
+@font-face{font-family:I;src:url(fonts/Inter-Medium.otf);font-weight:500}
+@font-face{font-family:I;src:url(fonts/Inter-SemiBold.otf);font-weight:600}
+:root{--gold:#D9AE5B;--gold2:#B98A3C;--silver:#E9EDF3;--mut:#8C97B3;--card:#111A36;--line:rgba(200,210,235,.16)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#070B18}
+body{font-family:P,I,sans-serif;color:var(--silver)}
+#bg{position:absolute;inset:0;background:radial-gradient(1200px 1300px at 30% 22%,#17275A 0%,#0C1533 45%,#060A16 100%)}
+#glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(217,174,91,.16),rgba(217,174,91,0) 65%)}
+#grid{position:absolute;inset:-200px;opacity:.07;background-image:linear-gradient(45deg,#fff 1px,transparent 1px),linear-gradient(-45deg,#fff 1px,transparent 1px);background-size:140px 140px}
+#brand{position:absolute;left:80px;top:120px;display:flex;align-items:center;gap:20px}
+#brand svg{width:64px;height:64px}
+#brand b{font-weight:300;letter-spacing:.22em;font-size:30px;background:linear-gradient(180deg,#fff,#AEB7C8);-webkit-background-clip:text;color:transparent}
+#brand small{display:block;font-weight:400;letter-spacing:.5em;font-size:14px;color:var(--mut);margin-top:2px}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px;visibility:hidden}
+.stage{position:absolute;left:80px;right:140px;top:290px;height:900px;display:flex;flex-direction:column;justify-content:center}
+.cap{position:absolute;left:80px;right:150px;top:1230px;font-weight:700;font-size:66px;line-height:1.12;letter-spacing:-.5px}
+.cap span{color:rgba(233,237,243,.28)}
+.cap span.on{color:#fff}.cap span.g.on{color:var(--gold)}
+.big{font-weight:700;font-size:112px;line-height:1.02;letter-spacing:-2px;background:linear-gradient(180deg,#fff 30%,#AEB7C8);-webkit-background-clip:text;color:transparent}
+.big em{font-style:normal;background:linear-gradient(180deg,#F1CE84,#B98A3C);-webkit-background-clip:text;color:transparent}
+.kicker{display:inline-block;align-self:flex-start;font:600 28px I;color:#070B18;background:var(--gold);padding:10px 20px;border-radius:10px;margin-bottom:34px}
+.card{background:linear-gradient(180deg,#141F42,#0E1631);border:1px solid var(--line);border-radius:36px;padding:40px;box-shadow:0 40px 80px rgba(0,0,0,.35)}
+.bub{max-width:78%;font:500 34px/1.35 I;padding:22px 28px;border-radius:30px 30px 30px 8px;background:#22305A;margin-top:18px;align-self:flex-start}
+.bub.me{align-self:flex-end;background:linear-gradient(135deg,#E3BC6E,#B98A3C);color:#0A0F20;border-radius:30px 30px 8px 30px}
+.badge{position:absolute;right:30px;top:-34px;background:#E5484D;color:#fff;font:600 30px I;padding:12px 22px;border-radius:99px;box-shadow:0 10px 24px rgba(229,72,77,.35)}
+.srch{display:flex;align-items:center;gap:20px;background:#fff;color:#1A1F2E;border-radius:99px;padding:26px 36px;font:500 38px I}
+.srch i{width:4px;height:44px;background:#1A1F2E}
+.res{margin-top:22px;background:#fff;color:#1A1F2E;border-radius:26px;padding:26px 32px;font:500 30px/1.3 I;border:4px solid transparent}
+.res small{display:block;color:#1A7F3C;font-size:24px}
+.res b{display:block;color:#1A3FB0;font-size:34px;font-weight:600}
+.res.hi{border-color:var(--gold);box-shadow:0 0 0 10px rgba(217,174,91,.25)}
+.li{display:flex;align-items:center;gap:26px;font:500 42px/1.25 P;padding:24px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border:0}
+.ck{flex:none;width:64px;height:64px;border-radius:50%;background:var(--gold);color:#070B18;display:grid;place-items:center;font:700 36px I}
+.cmp{display:grid;gap:26px}
+.cmp .card{padding:34px 40px}
+.cmp h4{font:600 26px I;letter-spacing:.08em;margin-bottom:12px;color:var(--mut)}
+.cmp p{font:500 44px/1.25 P}
+.cmp .bad p{color:#C4CAD8;text-decoration:line-through;text-decoration-color:#E5484D;text-decoration-thickness:5px}
+.cmp .good{border-color:rgba(217,174,91,.6)}
+.cmp .good h4{color:var(--gold)}
+.num{font-weight:700;font-size:230px;line-height:1;letter-spacing:-6px;background:linear-gradient(180deg,#F1CE84,#B98A3C);-webkit-background-clip:text;color:transparent}
+.lab{font:500 46px/1.25 P;color:var(--silver);margin-top:18px;max-width:820px}
+.row{display:flex;justify-content:space-between;gap:20px;font:500 36px I;padding:16px 0}
+.row.t{border-top:2px dashed var(--line);margin-top:12px;padding-top:26px;font:700 52px P;color:var(--gold)}
+.ctaw{align-items:center;text-align:center}
+.ctaw svg{width:300px;height:300px}
+.wm{font-weight:300;letter-spacing:.24em;font-size:84px;margin-top:30px;background:linear-gradient(180deg,#fff,#9AA5BC);-webkit-background-clip:text;color:transparent;padding-left:.24em}
+.wm small{display:block;font-size:26px;letter-spacing:.7em;color:var(--mut);-webkit-text-fill-color:var(--mut);margin-top:6px}
+.pill{margin-top:56px;font:600 44px I;color:#070B18;background:linear-gradient(135deg,#F1CE84,#B98A3C);padding:28px 50px;border-radius:99px}
+.hand{margin-top:30px;font:500 34px I;color:var(--mut)}
+</style></head>
+<body>
+<div id="bg"></div><div id="glow"></div><div id="grid"></div>
+<div id="brand"><svg viewBox="0 0 100 100" id="mark"></svg><div><b>NEXORA</b><small>STUDIO</small></div></div>
+<div id="scenes"></div>
+<script>
+{
+// ---------- helpers ----------
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const eo = (x) => 1 - Math.pow(1 - cl(x), 3);
+const back = (x) => { x = cl(x); const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const prog = (t, a, d) => cl((t - a) / d);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const rich = (s) => esc(s).replace(/\*(.+?)\*/g, '<em>$1</em>');
+const h = (html) => { const d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstElementChild; };
+function logo(id) {
+  return `<defs><linearGradient id="s${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#AEB7C8"/><stop offset="1" stop-color="#E9EDF3"/></linearGradient>
+<linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1CE84"/><stop offset="1" stop-color="#B98A3C"/></linearGradient></defs>
+<rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)" fill="none" stroke="url(#s${id})" stroke-width="5"/>
+<rect x="37" y="34" width="6" height="32" fill="url(#s${id})"/><rect x="57" y="34" width="6" height="32" fill="url(#s${id})"/>
+<polygon points="37,34 44,34 63,66 56,66" fill="url(#g${id})"/>`;
+}
+document.getElementById('mark').innerHTML = logo('m');
+
+// caption: words revealed over time, *word* = gold
+function caption(text) {
+  const el = h('<div class="cap"></div>');
+  const words = [];
+  const re = /\*([^*]+)\*([.,!?:]*)|(\S+)/g; let m;
+  const add = (w, g) => { const s = document.createElement('span'); s.textContent = w + ' '; if (g) s.className = 'g'; el.appendChild(s); words.push(s); };
+  while ((m = re.exec(text))) {
+    if (m[1]) { const ws = m[1].trim().split(/\s+/); ws.forEach((w, i) => add(w + (i === ws.length - 1 ? m[2] : ''), true)); }
+    else add(m[3], false);
+  }
+  return { el, set: (p) => words.forEach((s, i) => s.classList.toggle('on', p * words.length * 1.05 > i)) };
+}
+const show = (el, p, dy = 40) => { el.style.opacity = eo(p); el.style.transform = `translateY(${(1 - eo(p)) * dy}px)`; };
+const pop = (el, p) => { el.style.opacity = cl(p * 3); el.style.transform = `scale(${0.6 + 0.4 * back(p)})`; };
+
+// ---------- scene types ----------
+const T = {
+  hook(d, st) {
+    const k = d.kicker ? st.appendChild(h(`<div class="kicker">${esc(d.kicker)}</div>`)) : null;
+    const b = st.appendChild(h(`<div class="big">${rich(d.text)}</div>`));
+    const sub = d.sub ? st.appendChild(h(`<div class="lab" style="margin-top:34px;color:#AEB7C8">${esc(d.sub)}</div>`)) : null;
+    return (t) => { if (k) pop(k, prog(t, 0, .45)); show(b, prog(t, .1, .6), 70); if (sub) show(sub, prog(t, .7, .5)); };
+  },
+  chat(d, st) {
+    const c = st.appendChild(h('<div class="card" style="position:relative;display:flex;flex-direction:column;padding:50px 40px 40px"></div>'));
+    const badge = d.badge ? c.appendChild(h(`<div class="badge"></div>`)) : null;
+    const bs = d.messages.map((m) => c.appendChild(h(`<div class="bub${m.me ? ' me' : ''}">${esc(m.text)}</div>`)));
+    const gap = Math.min(.55, (d._dur - 1.2) / Math.max(1, bs.length));
+    return (t) => {
+      show(c, prog(t, 0, .4));
+      bs.forEach((b, i) => { const p = prog(t, .35 + i * gap, .3); b.style.display = p > 0 ? '' : 'none'; pop(b, p); });
+      if (badge) { const p = eo(prog(t, .3, d._dur - .8)); badge.textContent = Math.round(d.badge.from + (d.badge.to - d.badge.from) * p) + ' ' + d.badge.label; pop(badge, prog(t, .3, .4)); }
+    };
+  },
+  search(d, st) {
+    const bar = st.appendChild(h('<div class="srch"><svg width="44" height="44" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5" fill="none" stroke="#5F6675" stroke-width="2.4"/><path d="M15 15l6 6" stroke="#5F6675" stroke-width="2.4" stroke-linecap="round"/></svg><span></span><i></i></div>'));
+    const q = bar.querySelector('span'), cur = bar.querySelector('i');
+    const rs = d.results.map((r, i) => st.appendChild(h(`<div class="res${i === d.highlight ? ' hi' : ''}"><small>${esc(r.url)}</small><b>${esc(r.title)}</b></div>`)));
+    const typeT = Math.min(1.6, d.query.length * .06);
+    return (t) => {
+      show(bar, prog(t, 0, .35));
+      q.textContent = d.query.slice(0, Math.round(d.query.length * prog(t, .3, typeT)));
+      cur.style.opacity = Math.floor(t * 2.4) % 2 ? 0 : 1;
+      rs.forEach((r, i) => {
+        show(r, prog(t, .4 + typeT + i * .25, .35), 30);
+        if (i === d.highlight) { const p = back(prog(t, .9 + typeT + rs.length * .25, .5)); r.style.transform += ` scale(${1 + .05 * p})`; }
+      });
+    };
+  },
+  list(d, st) {
+    const c = st.appendChild(h(`<div class="card">${d.title ? `<div class="lab" style="margin:0 0 14px;font-weight:700;color:#fff">${esc(d.title)}</div>` : ''}</div>`));
+    const ls = d.items.map((x) => c.appendChild(h(`<div class="li"><span class="ck">✓</span><span>${esc(x)}</span></div>`)));
+    const gap = Math.min(.7, (d._dur - 1.2) / Math.max(1, ls.length));
+    return (t) => { show(c, prog(t, 0, .4)); ls.forEach((l, i) => { const p = prog(t, .45 + i * gap, .35); l.style.opacity = eo(p); l.style.transform = `translateX(${(1 - eo(p)) * -60}px)`; pop(l.querySelector('.ck'), p); }); };
+  },
+  compare(d, st) {
+    const w = st.appendChild(h('<div class="cmp"></div>'));
+    const a = w.appendChild(h(`<div class="card bad"><h4>${esc(d.beforeLabel || 'SEBELUM')}</h4><p>${esc(d.before)}</p></div>`));
+    const b = w.appendChild(h(`<div class="card good"><h4>${esc(d.afterLabel || 'SESUDAH')}</h4><p>${esc(d.after)}</p></div>`));
+    return (t) => { show(a, prog(t, 0, .45)); show(b, prog(t, Math.min(1.4, d._dur * .4), .5), 80); };
+  },
+  counter(d, st) {
+    const n = st.appendChild(h('<div class="num"></div>'));
+    const l = st.appendChild(h(`<div class="lab">${esc(d.label)}</div>`));
+    return (t) => {
+      const p = eo(prog(t, .1, Math.max(.8, d._dur - 1.2)));
+      const v = d.from + (d.to - d.from) * p;
+      n.textContent = (d.prefix || '') + Math.round(v).toLocaleString('id-ID') + (d.suffix || '');
+      show(n, prog(t, 0, .4), 60); show(l, prog(t, .4, .5));
+    };
+  },
+  order(d, st) {
+    const c = st.appendChild(h(`<div class="card"><div class="lab" style="margin:0 0 18px;font-weight:700;color:#fff">${esc(d.title || 'Ringkasan pesanan')}</div></div>`));
+    const rows = d.rows.map((r) => c.appendChild(h(`<div class="row"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`)));
+    const tot = c.appendChild(h(`<div class="row t"><span>${esc(d.totalLabel || 'Total')}</span><span>${esc(d.total)}</span></div>`));
+    return (t) => { show(c, prog(t, 0, .4)); rows.forEach((r, i) => show(r, prog(t, .4 + i * .3, .3), 20)); pop(tot, prog(t, .5 + rows.length * .3, .4)); };
+  },
+  cta(d, st) {
+    st.classList.add('ctaw');
+    const m = st.appendChild(h(`<svg viewBox="0 0 100 100">${logo('c')}</svg>`));
+    const wm = st.appendChild(h('<div class="wm">NEXORA<small>STUDIO</small></div>'));
+    const p = st.appendChild(h(`<div class="pill">${esc(d.button)}</div>`));
+    const hd = st.appendChild(h(`<div class="hand">${esc(d.handle || '@nexora_website')}</div>`));
+    return (t) => { pop(m, prog(t, 0, .6)); m.style.transform += ` rotate(${(1 - eo(prog(t, 0, .9))) * -90}deg)`; show(wm, prog(t, .35, .5)); pop(p, prog(t, .8, .5)); p.style.transform += ` scale(${1 + .03 * Math.sin(t * 6) * cl(t - 1.3)})`; show(hd, prog(t, 1.1, .4)); };
+  },
+};
+
+// ---------- timeline ----------
+let SC = [], TOTAL = 0;
+window.load = (scenes) => {
+  const root = document.getElementById('scenes'); root.innerHTML = ''; SC = []; TOTAL = 0;
+  scenes.forEach((s) => {
+    const el = root.appendChild(h('<div class="scene"><div class="stage"></div></div>'));
+    const st = el.querySelector('.stage');
+    s._dur = s.dur;
+    const upd = T[s.type](s, st);
+    const cap = s.caption ? caption(s.caption) : null;
+    if (cap) el.appendChild(cap.el);
+    SC.push({ el, upd, cap, a: TOTAL, d: s.dur, type: s.type }); TOTAL += s.dur;
+  });
+  return TOTAL;
+};
+window.seek = (t) => {
+  const g = document.getElementById('glow');
+  g.style.left = (90 + 260 * Math.sin(t * .35)) + 'px'; g.style.top = (260 + 420 * Math.cos(t * .25)) + 'px';
+  document.getElementById('grid').style.transform = `translateY(${(t * 12) % 140}px)`;
+  const cur = SC.find((s) => t >= s.a && t < s.a + s.d);
+  document.getElementById('brand').style.opacity = cur && cur.type === 'cta' ? 1 - eo((t - cur.a) / .4) : 1;
+  SC.forEach((s) => {
+    const lt = t - s.a, on = lt >= 0 && lt < s.d;
+    s.el.style.visibility = on ? 'visible' : 'hidden';
+    if (!on) return;
+    s.upd(lt);
+    const out = prog(lt, s.d - .25, .25);
+    s.el.style.opacity = 1 - out;
+    if (s.cap) s.cap.set(prog(lt, .05, Math.min(s.d * .55, 1.8)));
+  });
+};
+}
+</script>
+</body></html>

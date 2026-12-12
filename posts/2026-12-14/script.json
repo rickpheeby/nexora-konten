@@ -1,0 +1,14 @@
+{
+  "title": "3 tanda bisnismu udah butuh website",
+  "pillar": "tips website UMKM",
+  "post_at": "2026-12-14T19:00:00",
+  "caption": "3 tanda bisnismu udah butuh website 👇\n\n1️⃣ Kamu jawab pertanyaan yang sama puluhan kali sehari\n2️⃣ Pelanggan nyari di Google, yang muncul malah kompetitor\n3️⃣ Pesanan sering salah catat karena tercecer di chat\n\nDengan website, harga, katalog, dan cara pesan bisa diakses 24 jam. Kamu tinggal fokus produksi.\n\nKomen WEBSITE, kami kirim contoh website yang cocok buat bisnismu 💬\n\n#websiteumkm #jasawebsite #umkmindonesia #bisnisonline #tipsbisnis #jasapembuatanwebsite #nexorastudio",
+  "scenes": [
+    {"type": "hook", "dur": 3.2, "kicker": "UMKM WAJIB TAU", "text": "Masih terima pesanan lewat *DM*?", "caption": "Kalau iya, cek *3 tanda* ini."},
+    {"type": "chat", "dur": 4.5, "messages": [{"text": "kak harganya brp?"}, {"text": "ready kak?"}, {"text": "bisa COD ga?"}, {"text": "kak harganya brp ya"}, {"text": "maaf kak baru bales", "me": true}], "badge": {"from": 3, "to": 47, "label": "chat belum dibalas"}, "caption": "Satu: kamu jawab *pertanyaan yang sama* puluhan kali sehari."},
+    {"type": "compare", "dur": 4.0, "before": "Balas harga satu-satu di DM", "after": "Harga & katalog sudah ada di website", "caption": "Website jawab itu semua, *24 jam*."},
+    {"type": "search", "dur": 5.0, "query": "kue ulang tahun jakarta utara", "results": [{"url": "tokokompetitor.id", "title": "Kue Custom Kompetitor - Pesan Online"}, {"url": "instagram.com", "title": "Postingan lama di Instagram"}, {"url": "bisnismu.id", "title": "Bisnismu - Kue Custom & PO"}], "highlight": 2, "caption": "Dua: pelanggan *nyari di Google*, yang muncul malah kompetitor."},
+    {"type": "order", "dur": 4.5, "title": "Pesanan masuk rapi", "rows": [["Kue coklat 20 cm", "Rp250.000"], ["Tulisan: Happy Birthday", "-"], ["Ambil: Sabtu, 10.00", "-"]], "total": "Rp250.000", "caption": "Tiga: pesanan *sering salah catat* karena tercecer di chat."},
+    {"type": "cta", "dur": 4.5, "button": "Komen WEBSITE", "caption": "Mau contoh website buat bisnismu? Komen *WEBSITE*."}
+  ]
+}
