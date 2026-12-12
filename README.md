@@ -1,19 +1,15 @@
 # NEXORA Studio — konten Reels otomatis
 
-Repo ini menyimpan naskah dan video Reels untuk Instagram **@nexora_website**.
-File di sini publik, karena Metricool mengambil video dari link publik.
+Repo ini menyimpan naskah dan mesin video Reels untuk Instagram **@nexora_website**.
 
 ## Alur tiap posting
 
 1. Tulis `posts/YYYY-MM-DD/script.json` (lihat contoh di `posts/2026-12-14/`).
 2. Render: `python3 engine/render.py posts/YYYY-MM-DD/script.json`
    → menghasilkan `video.mp4` (1080×1920, 30 fps) dan `cover.jpg`.
-3. Commit + push ke `main`.
-4. Link publik video:
-   `https://raw.githubusercontent.com/rickpheeby/nexora-konten/main/posts/YYYY-MM-DD/video.mp4`
-5. Buat **draft** di Metricool (Instagram, tipe REEL, `draft: true`, `autoPublish: false`)
-   dengan caption dari `script.json`. Pemilik akun mengecek draft, lalu memposting dari
-   aplikasi Instagram sambil menambahkan lagu yang sedang tren.
+3. Commit `script.json` + `cover.jpg` (video tidak di-commit, lihat `.gitignore`) lalu push ke `main`.
+4. Kirim `video.mp4` dan caption ke pemilik akun. Ia memposting manual dari aplikasi
+   Instagram sambil menambahkan lagu yang sedang tren.
 
 ## Aturan konten
 
