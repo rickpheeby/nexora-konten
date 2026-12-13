@@ -14,7 +14,7 @@ Repo ini menyimpan naskah dan mesin video Reels untuk Instagram **@nexora_websit
 ## Aturan konten
 
 - Bahasa Indonesia santai, singkat, untuk pemilik UMKM.
-- Pilar bergantian: tips website UMKM · tools AI untuk bisnis · behind-the-scenes NEXORA.
+- Pilar bergantian: tips website UMKM · tools AI untuk bisnis · behind-the-scenes NEXORA · mitos vs fakta website · studi kasus bisnis fiktif (jelas fiktif).
 - Ide boleh terinspirasi tren, tapi naskah, contoh, dan visual dibuat ulang sendiri. Jangan menyalin konten kreator lain.
 - Jangan menyebut nama klien tanpa izin. Contoh bisnis memakai nama umum (mis. "bisnismu.id").
 - Tidak ada testimoni palsu, angka hasil palsu, atau klaim yang tidak bisa dibuktikan.
@@ -41,6 +41,8 @@ Durasi total 20–30 detik, 5–7 scene. Tipe scene (field tambahan):
 | `list` | `title` (opsional), `items: [...]` (maks. 4) |
 | `counter` | `from`, `to`, `label`, `prefix`/`suffix` (opsional) |
 | `order` | `title`, `rows: [[kiri, kanan], ...]`, `total` |
+| `myth` | `myth` (teks mitos), `fact` (`*kata*` = emas), `num` (mis. "01"), `stamp`/`mythLabel`/`factLabel` (opsional) |
+| `hub` | `center` (mis. "bisnismu.id"), `centerLabel` (opsional), `nodes: [...]` (maks. 4, mengarah ke tengah) |
 | `cta` | `button` (mis. "Komen WEBSITE"), `handle` (opsional) |
 
 Hindari emoji di dalam scene (font video tidak punya emoji); emoji boleh di caption Instagram.

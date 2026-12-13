@@ -1,0 +1,14 @@
+{
+  "title": "3 mitos website yang bikin UMKM ragu",
+  "pillar": "mitos vs fakta website",
+  "post_at": "2026-12-13T19:00:00",
+  "caption": "3 mitos website yang bikin UMKM ragu mulai 🤔\n\n❌ \"Udah ada IG & marketplace, ga perlu website\"\n✅ Website itu rumah sendiri. Semua link jualanmu bisa diarahkan ke satu alamat.\n\n❌ \"Website harus mewah & banyak halaman\"\n✅ 1 halaman yang jelas (harga, lokasi, cara pesan) udah cukup buat mulai.\n\n❌ \"Punya website, pembeli langsung datang\"\n✅ Website itu alat, bukan sulap. Tetap perlu dibagikan & diisi info yang jelas.\n\nKamu pernah percaya yang mana? Kalau mau dicek website yang pas buat bisnismu, komen MAU 👇\n\n#websiteumkm #mitosvsfakta #umkmindonesia #jasawebsite #jualanonline #bisnisjakarta #nexorastudio",
+  "scenes": [
+    {"type": "hook", "dur": 3.2, "kicker": "MITOS VS FAKTA", "text": "3 mitos website yang bikin UMKM *ragu*", "caption": "Kamu pernah percaya *yang mana?*"},
+    {"type": "myth", "dur": 4.8, "num": "01", "myth": "Udah ada IG & marketplace, ga perlu website", "fact": "Website = *rumah sendiri*, kamu yang atur", "caption": "Marketplace itu *tempat sewa*. Website itu *rumah sendiri*."},
+    {"type": "hub", "dur": 4.2, "center": "bisnismu.id", "centerLabel": "WEBSITE", "nodes": ["Instagram", "WhatsApp", "Marketplace", "Google"], "caption": "Pembeli datang dari mana pun, ujungnya *ke satu alamat*."},
+    {"type": "myth", "dur": 4.6, "num": "02", "myth": "Website harus mewah & banyak halaman", "fact": "*1 halaman* yang jelas udah cukup buat mulai", "caption": "Yang penting: *harga, lokasi, cara pesan* gampang dicari."},
+    {"type": "myth", "dur": 4.6, "num": "03", "myth": "Punya website, pembeli langsung datang", "fact": "Tetap perlu *dibagikan* & diisi info jelas", "caption": "Website itu *alat*, bukan sulap. Tetap perlu dirawat."},
+    {"type": "cta", "dur": 4.0, "button": "Komen MAU", "caption": "Mau dicek website yang pas buat bisnismu? Komen *MAU*."}
+  ]
+}
