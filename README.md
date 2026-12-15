@@ -39,10 +39,11 @@ Durasi total 20–30 detik, 5–7 scene. Tipe scene (field tambahan):
 | `compare` | `before`, `after`, `beforeLabel`/`afterLabel` (opsional) |
 | `search` | `query`, `results: [{url, title}]`, `highlight` (indeks) |
 | `list` | `title` (opsional), `items: [...]` (maks. 4) |
-| `counter` | `from`, `to`, `label`, `prefix`/`suffix` (opsional) |
+| `counter` | `from`, `to`, `label`, `prefix`/`suffix`/`decimals` (opsional; `decimals: 1` → "36,8") |
 | `order` | `title`, `rows: [[kiri, kanan], ...]`, `total` |
 | `myth` | `myth` (teks mitos), `fact` (`*kata*` = emas), `num` (mis. "01"), `stamp`/`mythLabel`/`factLabel` (opsional) |
 | `hub` | `center` (mis. "bisnismu.id"), `centerLabel` (opsional), `nodes: [...]` (maks. 4, mengarah ke tengah) |
+| `prompt` | `prompt` (diketik di kolom input, ≤ 70 karakter), `reply` (jawaban AI muncul per kata, ≤ 110 karakter), `label` (opsional, default "CONTOH PROMPT") |
 | `cta` | `button` (mis. "Komen WEBSITE"), `handle` (opsional) |
 
 Hindari emoji di dalam scene (font video tidak punya emoji); emoji boleh di caption Instagram.

@@ -71,6 +71,16 @@ body{font-family:P,I,sans-serif;color:var(--silver)}
 .hub svg{position:absolute;inset:0}
 .hc{position:absolute;left:430px;top:450px;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F1CE84,#B98A3C);display:grid;place-items:center;text-align:center;color:#070B18;font:700 44px/1.1 P;box-shadow:0 0 0 18px rgba(217,174,91,.14),0 0 0 40px rgba(217,174,91,.06)}
 .hc small{display:block;font:600 22px I;letter-spacing:.16em;margin-bottom:8px;opacity:.75}
+.aih{display:flex;align-items:center;gap:14px;font:600 26px I;letter-spacing:.12em;color:var(--mut);margin-bottom:26px}
+.aih i{width:14px;height:14px;border-radius:50%;background:var(--gold)}
+.aiin{position:relative;background:#0A1128;border:2px solid rgba(217,174,91,.55);border-radius:28px;padding:26px 30px 26px 30px;font:500 36px/1.38 I;color:#fff}
+.aiin u{display:inline-block;width:4px;height:40px;background:var(--gold);vertical-align:-8px;margin-left:4px;text-decoration:none}
+.air{display:flex;gap:24px;margin-top:36px;align-items:flex-start}
+.air .ic{flex:none;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F1CE84,#B98A3C);display:grid;place-items:center}
+.air p{font:500 40px/1.38 P;color:var(--silver)}
+.air p span{opacity:0}
+.dots{display:flex;gap:12px;padding-top:26px}
+.dots b{width:16px;height:16px;border-radius:50%;background:var(--mut)}
 .hn{position:absolute;transform-origin:center;white-space:nowrap;font:600 38px I;background:#1B2750;border:1px solid var(--line);padding:22px 32px;border-radius:99px}
 </style></head>
 <body>
@@ -163,7 +173,8 @@ const T = {
     return (t) => {
       const p = eo(prog(t, .1, Math.max(.8, d._dur - 1.2)));
       const v = d.from + (d.to - d.from) * p;
-      n.textContent = (d.prefix || '') + Math.round(v).toLocaleString('id-ID') + (d.suffix || '');
+      const dec = d.decimals || 0;
+      n.textContent = (d.prefix || '') + (dec ? v.toLocaleString('id-ID', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : Math.round(v).toLocaleString('id-ID')) + (d.suffix || '');
       show(n, prog(t, 0, .4), 60); show(l, prog(t, .4, .5));
     };
   },
@@ -208,6 +219,26 @@ const T = {
       nodes.forEach((e, i) => { const p = prog(t, .35 + i * .2, .4); e.style.opacity = cl(p * 3); e.style.transform = `translate(-50%,-50%) scale(${.6 + .4 * back(p)})`; });
       lines.forEach((l, i) => { const p = prog(t, .55 + i * .2, .4); l.style.opacity = p; l.setAttribute('stroke-dashoffset', String(t * 60)); });
       c.style.boxShadow = `0 0 0 ${18 + 6 * Math.sin(t * 4)}px rgba(217,174,91,.14),0 0 0 ${40 + 10 * Math.sin(t * 4)}px rgba(217,174,91,.06)`;
+    };
+  },
+  prompt(d, st) {
+    const c = st.appendChild(h(`<div class="card" style="padding:44px 40px 50px"><div class="aih"><i></i>${esc(d.label || 'CONTOH PROMPT')}</div><div class="aiin"><span></span><u></u></div></div>`));
+    const q = c.querySelector('.aiin span'), cur = c.querySelector('.aiin u');
+    const r = c.appendChild(h(`<div class="air"><div class="ic"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z" fill="#070B18"/></svg></div><div style="flex:1"><div class="dots"><b></b><b></b><b></b></div><p></p></div></div>`));
+    const dots = r.querySelector('.dots'), p = r.querySelector('p');
+    const ws = d.reply.split(/\s+/).map((w) => { const s = document.createElement('span'); s.textContent = w + ' '; p.appendChild(s); return s; });
+    const typeT = Math.min(1.8, d.prompt.length * .03);
+    const t0 = .3 + typeT + .25, think = .55, wT = Math.max(.8, Math.min(1.8, d._dur - t0 - think - 1.2));
+    return (t) => {
+      show(c, prog(t, 0, .4));
+      q.textContent = d.prompt.slice(0, Math.round(d.prompt.length * prog(t, .3, typeT)));
+      cur.style.opacity = t < t0 && Math.floor(t * 2.4) % 2 === 0 ? 1 : 0;
+      show(r, prog(t, t0, .3), 30);
+      const th = t >= t0 && t < t0 + think;
+      dots.style.display = th ? 'flex' : 'none'; p.style.display = th ? 'none' : '';
+      dots.querySelectorAll('b').forEach((b, i) => { b.style.opacity = .35 + .65 * Math.max(0, Math.sin(t * 9 - i * 1.1)); });
+      const rp = prog(t, t0 + think, wT);
+      ws.forEach((s, i) => { s.style.opacity = cl(rp * ws.length - i); });
     };
   },
   cta(d, st) {

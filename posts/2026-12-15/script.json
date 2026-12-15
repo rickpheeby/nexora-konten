@@ -1,0 +1,14 @@
+{
+  "title": "AI buat jualan? Mulai dari masalah",
+  "pillar": "tools AI untuk bisnis",
+  "post_at": "2026-12-15T19:00:00",
+  "caption": "Pakai AI buat bisnis? Mulai dari masalahmu, bukan dari tren 🤖\n\nDi Survei UMKM 2026 dari Lalamove (300+ pelaku UMKM), 36,8% udah pakai AI. Pertanyaannya: dipakai buat apa?\n\nCoba mulai dari satu tugas yang paling makan waktu:\n✅ Balas pertanyaan yang sama berulang\n✅ Tulis deskripsi produk\n✅ Rapikan foto produk\n✅ Cari ide caption promo\n\nKasih AI konteks jelas (produknya apa, gaya bahasanya, panjangnya), lalu tetap cek ulang harga & info sebelum dipajang di katalog atau website.\n\nMau contoh prompt buat jenis usahamu? Komen PROMPT 👇\n\n#aiuntukbisnis #umkmindonesia #tipsumkm #jualanonline #websiteumkm #bisnisjakarta #nexorastudio",
+  "scenes": [
+    {"type": "hook", "dur": 3.2, "kicker": "TOOLS AI", "text": "AI buat jualan? Mulai dari *masalah*", "caption": "Bukan dari *tren*. Ini caranya."},
+    {"type": "counter", "dur": 3.8, "from": 0, "to": 36.8, "decimals": 1, "suffix": "%", "label": "UMKM di Survei UMKM 2026 Lalamove udah pakai AI", "caption": "Dari *300+ UMKM* yang disurvei. Tapi *dipakai buat apa?*"},
+    {"type": "list", "dur": 4.6, "title": "Tugas yang bisa dibantu AI", "items": ["Balas pertanyaan yang sama", "Tulis deskripsi produk", "Rapikan foto produk", "Cari ide caption promo"], "caption": "Pilih *satu* yang paling makan waktumu."},
+    {"type": "prompt", "dur": 5.6, "prompt": "Tulis deskripsi brownies panggang, gaya santai, maks. 2 kalimat", "reply": "Brownies panggang cokelat pekat, pinggirnya renyah, tengahnya lembut. Pas buat teman ngopi sore.", "caption": "Kasih AI *konteks jelas*: produknya apa, gayanya gimana, sepanjang apa."},
+    {"type": "compare", "dur": 4.2, "beforeLabel": "LANGSUNG COPAS", "afterLabel": "DICEK DULU", "before": "Hasil AI langsung masuk katalog", "after": "Harga, stok & info dicek manusia", "caption": "Tetap *cek ulang* sebelum dipajang. AI bisa salah info."},
+    {"type": "cta", "dur": 4.0, "button": "Komen PROMPT", "caption": "Mau contoh prompt buat jenis usahamu? Komen *PROMPT*."}
+  ]
+}
