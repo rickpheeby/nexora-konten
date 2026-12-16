@@ -1,0 +1,24 @@
+{
+  "title": "Gini proses kami bikin website",
+  "pillar": "behind-the-scenes NEXORA",
+  "post_at": "2026-12-16T19:00:00",
+  "caption": "Gini proses kami bikin website UMKM, step by step 🛠️\n\n(Contoh di video: toko hampers akhir tahun, bisnis fiktif)\n\n1️⃣ Ngobrol dulu: jualan apa, pembeli biasanya nanya apa\n2️⃣ Isi dulu, baru desain: foto, harga, cara pesan\n3️⃣ Dirangka langsung di layar HP, baru dipoles\n4️⃣ Dites sebelum dibagikan: tombol WhatsApp, harga, alamat, tampilan di HP kecil\n\nWebsite yang enak dipakai itu bukan cuma soal cantik, tapi soal pembeli gampang pesan.\n\nMau lihat contoh hasilnya? Komen CONTOH 👇\n\n#behindthescenes #jasawebsite #websiteumkm #umkmindonesia #bisnisjakarta #umkmtangerang #nexorastudio",
+  "scenes": [
+    {"type": "hook", "dur": 3.5, "kicker": "BEHIND THE SCENES", "text": "Gini proses kami bikin *website*", "sub": "Contoh: toko hampers akhir tahun", "caption": "Dari chat pertama sampai *siap dibagikan*.",
+     "vo": "Penasaran website UMKM dibikin gimana? Ini proses kami."},
+    {"type": "chat", "dur": 5.2, "messages": [{"text": "Jualan apa aja, kak?", "me": true}, {"text": "Hampers kue kering"}, {"text": "Pembeli sering nanya apa?", "me": true}, {"text": "Harga & bisa kirim kapan"}], "caption": "Step 1: kami *tanya dulu*, bukan langsung desain.",
+     "vo": "Pertama, kami ngobrol dulu. Kamu jualan apa, pembelimu biasanya nanya apa."},
+    {"type": "compare", "dur": 5.6, "beforeLabel": "SERING TERJADI", "afterLabel": "CARA KAMI", "before": "Desain cantik dulu, isi belakangan", "after": "Foto, harga & cara pesan duluan", "caption": "Step 2: *isi dulu*, baru desain ngikutin.",
+     "vo": "Kedua, isinya dulu. Foto, harga, cara pesan. Desainnya ngikutin isi."},
+    {"type": "build", "dur": 5.0, "url": "bisnismu.id", "blocks": [
+      {"kind": "hero", "kicker": "HAMPERS AKHIR TAHUN", "text": "Kue kering siap kirim", "label": "Foto & nama usaha"},
+      {"kind": "cards", "items": ["Paket S", "Paket M", "Paket L"], "label": "Pilihan paket"},
+      {"kind": "rows", "rows": [["Area kirim", "Jakarta–Tangerang"], ["Pesan paling lambat", "H-3"]], "label": "Info kirim"},
+      {"kind": "btn", "text": "Pesan via WhatsApp", "label": "Tombol pesan"}], "caption": "Step 3: dirangka *di layar HP* dulu, baru dipoles.",
+     "vo": "Ketiga, kami rangka langsung di layar HP, baru dipoles sampai rapi."},
+    {"type": "qa", "dur": 6.0, "title": "Sebelum dibagikan, dicek:", "items": ["Tombol WhatsApp nyambung", "Harga sama dengan katalog", "Alamat & jam buka jelas", "Rapi di layar HP kecil"], "caption": "Step 4: *dites dulu*, baru link-nya kamu sebar.",
+     "vo": "Terakhir, semua dites dulu. Tombol WhatsApp, harga, sampai tampilan di HP kecil."},
+    {"type": "cta", "dur": 3.9, "button": "Komen CONTOH", "caption": "Mau lihat contoh hasilnya? Komen *CONTOH*.",
+     "vo": "Mau lihat contoh hasilnya? Komen CONTOH, nanti kami kirim."}
+  ]
+}

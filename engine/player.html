@@ -81,6 +81,26 @@ body{font-family:P,I,sans-serif;color:var(--silver)}
 .air p span{opacity:0}
 .dots{display:flex;gap:12px;padding-top:26px}
 .dots b{width:16px;height:16px;border-radius:50%;background:var(--mut)}
+.ph{position:relative;align-self:center;width:520px;height:880px;border-radius:64px;background:#0A1128;border:3px solid rgba(233,237,243,.35);box-shadow:0 0 0 12px #141F42,0 40px 90px rgba(0,0,0,.45);padding:34px 26px;overflow:visible}
+.ph .bar{display:flex;align-items:center;gap:12px;background:#1B2750;border-radius:99px;padding:14px 22px;font:500 24px I;color:#AEB7C8;margin-bottom:22px}
+.ph .bar i{width:14px;height:14px;border-radius:50%;background:var(--gold)}
+.blk{position:relative;margin-bottom:20px;border-radius:24px}
+.blk .wf,.blk .fx{position:absolute;inset:0;border-radius:24px}
+.blk .wf{border:3px dashed rgba(174,183,200,.55);display:grid;place-items:center;font:500 24px I;color:#8C97B3;letter-spacing:.04em}
+.blk .fx{display:flex;flex-direction:column;justify-content:center;padding:0 26px}
+.blk.hero{height:250px}.blk.hero .fx{background:linear-gradient(135deg,#F1CE84,#B98A3C);color:#070B18;font:700 38px/1.1 P}
+.blk.hero .fx small{font:600 20px I;letter-spacing:.14em;opacity:.7;margin-bottom:10px}
+.blk.cards{height:170px}.blk.cards .fx{flex-direction:row;gap:14px;padding:0}
+.blk.cards .fx div{flex:1;border-radius:20px;background:#22305A;border:1px solid var(--line);display:flex;align-items:flex-end;padding:14px;font:600 20px I;color:#E9EDF3}
+.blk.cards .fx div:nth-child(2){background:#2A3A6A}
+.blk.rows{height:150px}.blk.rows .fx{background:#141F42;border:1px solid var(--line);gap:10px;font:500 24px I}
+.blk.rows .fx p{display:flex;justify-content:space-between}.blk.rows .fx p b{color:var(--gold);font-weight:600}
+.blk.btn{height:96px}.blk.btn .fx{background:#25A55F;color:#fff;align-items:center;font:600 30px I;border-radius:99px}.blk.btn .wf{border-radius:99px}
+.phtag{position:absolute;right:-70px;top:-26px;font:600 26px I;letter-spacing:.1em;padding:12px 22px;border-radius:12px;white-space:nowrap}
+.qa .qr{display:flex;align-items:center;justify-content:space-between;gap:20px;font:500 40px/1.25 P;padding:26px 0;border-bottom:1px solid var(--line)}
+.qa .qr:last-child{border:0}
+.qa .st{flex:none;min-width:150px;text-align:center;font:600 28px I;letter-spacing:.08em;padding:12px 18px;border-radius:99px;background:#22305A;color:#8C97B3}
+.qa .st.ok{background:var(--gold);color:#070B18}
 .hn{position:absolute;transform-origin:center;white-space:nowrap;font:600 38px I;background:#1B2750;border:1px solid var(--line);padding:22px 32px;border-radius:99px}
 </style></head>
 <body>
@@ -239,6 +259,49 @@ const T = {
       dots.querySelectorAll('b').forEach((b, i) => { b.style.opacity = .35 + .65 * Math.max(0, Math.sin(t * 9 - i * 1.1)); });
       const rp = prog(t, t0 + think, wT);
       ws.forEach((s, i) => { s.style.opacity = cl(rp * ws.length - i); });
+    };
+  },
+  build(d, st) {
+    // phone mockup: blocks appear as dashed wireframe, then fill in one by one
+    const ph = st.appendChild(h(`<div class="ph"><div class="bar"><i></i>${esc(d.url || 'bisnismu.id')}</div></div>`));
+    const tag = ph.appendChild(h('<div class="phtag"></div>'));
+    const fill = (b) => {
+      const k = b.kind || 'rows', x = esc(b.text || '');
+      if (k === 'hero') return `<small>${esc(b.kicker || 'BISNISMU')}</small>${x}`;
+      if (k === 'cards') return (b.items || ['Paket A', 'Paket B', 'Paket C']).slice(0, 3).map((c) => `<div>${esc(c)}</div>`).join('');
+      if (k === 'rows') return (b.rows || [[x, '']]).slice(0, 3).map((r) => `<p><span>${esc(r[0])}</span><b>${esc(r[1] || '')}</b></p>`).join('');
+      return x;
+    };
+    const bs = d.blocks.slice(0, 4).map((b) => ph.appendChild(h(`<div class="blk ${esc(b.kind || 'rows')}"><div class="fx">${fill(b)}</div><div class="wf">${esc(b.label || b.text || '')}</div></div>`)));
+    const n = bs.length, wfEnd = .3 + n * .3, fillStart = Math.max(wfEnd + .3, d._dur * .42);
+    const fGap = Math.min(.45, (d._dur - fillStart - .7) / n);
+    return (t) => {
+      show(ph, prog(t, 0, .45), 60);
+      const done = t >= fillStart;
+      tag.textContent = done ? (d.doneLabel || 'VERSI JADI') : (d.wireLabel || 'RANGKA');
+      tag.style.background = done ? 'var(--gold)' : '#22305A'; tag.style.color = done ? '#070B18' : '#AEB7C8';
+      pop(tag, done ? prog(t, fillStart, .35) : prog(t, .2, .35));
+      bs.forEach((b, i) => {
+        show(b, prog(t, .3 + i * .3, .3), 24);
+        const f = eo(prog(t, fillStart + i * fGap, .35));
+        b.querySelector('.fx').style.opacity = f; b.querySelector('.wf').style.opacity = 1 - f;
+      });
+    };
+  },
+  qa(d, st) {
+    // checklist where each row flips from "CEK..." to "OK"
+    const c = st.appendChild(h(`<div class="card qa">${d.title ? `<div class="lab" style="margin:0 0 10px;font-weight:700;color:#fff">${esc(d.title)}</div>` : ''}</div>`));
+    const rs = d.items.slice(0, 4).map((x) => c.appendChild(h(`<div class="qr"><span>${esc(x)}</span><span class="st"></span></div>`)));
+    const gap = Math.min(.8, (d._dur - 1.4) / Math.max(1, rs.length));
+    return (t) => {
+      show(c, prog(t, 0, .4));
+      rs.forEach((r, i) => {
+        const a = .35 + i * gap; show(r, prog(t, a, .3), 24);
+        const s = r.querySelector('.st'), ok = t >= a + gap * .8;
+        s.classList.toggle('ok', ok);
+        s.textContent = ok ? '✓ ' + (d.okLabel || 'OK') : 'CEK' + '.'.repeat(1 + Math.floor(t * 5) % 3);
+        if (ok) pop(s, prog(t, a + gap * .8, .3)); else { s.style.opacity = 1; s.style.transform = ''; }
+      });
     };
   },
   cta(d, st) {
