@@ -46,6 +46,8 @@ Durasi total 20–30 detik, 5–7 scene. Tipe scene (field tambahan):
 | `prompt` | `prompt` (diketik di kolom input, ≤ 70 karakter), `reply` (jawaban AI muncul per kata, ≤ 110 karakter), `label` (opsional, default "CONTOH PROMPT") |
 | `build` | `url` (opsional), `blocks: [{kind, label, ...}]` (maks. 4) — mockup HP: blok muncul sebagai rangka putus-putus lalu terisi. `kind`: `hero` (`kicker`, `text`), `cards` (`items`, maks. 3), `rows` (`rows: [[kiri, kanan]]`, maks. 3), `btn` (`text`, tombol hijau). `wireLabel`/`doneLabel` opsional |
 | `qa` | `title` (opsional), `items: [...]` (maks. 4, ≤ 26 karakter supaya 1 baris), `okLabel` (opsional) — checklist yang berubah dari "CEK..." ke "✓ OK" |
+| `profile` | `name`, `initials`/`tag` (opsional), `rows: [[label, nilai], ...]` (maks. 4, nilai ≤ 26 karakter), `stamp` (default "FIKTIF") — kartu "berkas kasus" untuk studi kasus bisnis fiktif |
+| `slots` | `title` (opsional), `rows: [{label, fill, status?}]` (maks. 4; `fill` 0–1, `fill: 1` berubah jadi chip merah "PENUH"), `fullLabel`/`openLabel` (opsional) — papan kuota/slot yang terisi |
 | `cta` | `button` (mis. "Komen WEBSITE"), `handle` (opsional) |
 
 Setiap scene juga boleh punya field `vo`: naskah voiceover pria, santai, kira-kira 2,5 kata per detik

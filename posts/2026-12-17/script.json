@@ -1,0 +1,26 @@
+{
+  "title": "Pre-order tahun baru, chat meledak",
+  "pillar": "studi kasus bisnis fiktif",
+  "post_at": "2026-12-17T19:00:00",
+  "caption": "Pre-order tahun baru, chat langsung meledak 🔥\n\n(Studi kasus FIKTIF: \"Bara Rumahan\", usaha paket BBQ rumahan. Bisnisnya rekaan, masalahnya sering banget kejadian.)\n\nMasalahnya:\n❌ Pertanyaan yang sama diulang terus: isi paket apa, tanggal 31 masih bisa?\n❌ Slot 31 Des udah penuh, tapi tetap ditanya satu-satu\n❌ Pesanan tercecer di DM & WhatsApp\n\nSolusinya: satu halaman pre-order.\n✅ Isi paket kebaca sendiri\n✅ Tanggal penuh langsung kelihatan\n✅ Pesan lewat tombol WhatsApp, formatnya rapi\n\nAdmin tinggal konfirmasi, bukan jawab ulang dari nol.\n\nMau dibikinin halaman pre-order kayak gini? Komen PREORDER 👇\n\n#studikasus #preorder #websiteumkm #jasawebsite #umkmindonesia #bisnistangerang #bisnisjakarta #nexorastudio",
+  "scenes": [
+    {"type": "hook", "dur": 3.2, "kicker": "STUDI KASUS FIKTIF", "text": "Pre-order tahun baru, *chat meledak*", "sub": "Bisnisnya rekaan, masalahnya nyata", "caption": "Yang jualan musiman, *pasti relate*.",
+     "vo": "Studi kasus fiktif, tapi masalahnya sering banget kejadian."},
+    {"type": "profile", "dur": 4.4, "tag": "STUDI KASUS", "name": "Bara Rumahan", "initials": "BR", "rows": [["JUALAN", "Paket BBQ malam tahun baru"], ["AREA", "Tangerang Selatan"], ["CARA PESAN", "DM & WhatsApp"]], "stamp": "FIKTIF", "caption": "Kenalan dulu: usaha *BBQ rumahan* yang ramai tiap akhir tahun.",
+     "vo": "Kenalan sama Bara Rumahan, jualan paket BBQ buat malam tahun baru."},
+    {"type": "chat", "dur": 4.1, "messages": [{"text": "Paket isinya apa aja?"}, {"text": "Tgl 31 masih bisa?"}, {"text": "Kak, pesananku udah dicatat?"}, {"text": "Bentar ya kak, aku cek dulu", "me": true}], "badge": {"from": 6, "to": 41, "label": "belum dibalas"}, "caption": "Masalahnya: pertanyaan sama, *diulang terus*.",
+     "vo": "Tiap Desember chatnya banjir. Isinya pertanyaan yang sama, diulang terus."},
+    {"type": "slots", "dur": 4.0, "title": "Kuota kirim minggu ini", "rows": [{"label": "29 Des", "fill": 0.5}, {"label": "30 Des", "fill": 0.8}, {"label": "31 Des", "fill": 1}, {"label": "1 Jan", "fill": 0.3}], "caption": "Slot 31 Des udah penuh, tapi *masih ditanya* terus.",
+     "vo": "Tanggal tiga puluh satu udah penuh, tapi tetap ditanya satu-satu."},
+    {"type": "build", "dur": 5.3, "url": "bisnismu.id", "blocks": [
+      {"kind": "hero", "kicker": "PRE-ORDER TAHUN BARU", "text": "Paket BBQ siap bakar", "label": "Nama & foto paket"},
+      {"kind": "cards", "items": ["Paket Duo", "Paket Keluarga", "Paket Arisan"], "label": "Pilihan paket"},
+      {"kind": "rows", "rows": [["31 Des", "PENUH"], ["30 Des", "Masih ada"], ["Area kirim", "Tangsel"]], "label": "Slot tanggal"},
+      {"kind": "btn", "text": "Pesan via WhatsApp", "label": "Tombol pesan"}], "wireLabel": "RANGKA", "doneLabel": "HALAMAN PRE-ORDER", "caption": "Solusinya: satu halaman pre-order, *slot kelihatan* dari awal.",
+     "vo": "Solusinya: satu halaman pre-order. Isi paket, sisa slot, sampai tombol pesan."},
+    {"type": "list", "dur": 4.3, "title": "Yang berubah:", "items": ["Isi paket kebaca sendiri", "Tanggal penuh langsung kelihatan", "Pesan masuk dengan format rapi"], "caption": "Admin tinggal *konfirmasi*, bukan jawab ulang.",
+     "vo": "Pembeli cek sendiri, admin tinggal konfirmasi pesanan yang udah rapi."},
+    {"type": "cta", "dur": 4.6, "button": "Komen PREORDER", "caption": "Mau halaman kayak gini? Komen *PREORDER*.",
+     "vo": "Mau dibikinin halaman pre-order kayak gini? Komen PREORDER."}
+  ]
+}
