@@ -1,0 +1,14 @@
+{
+  "title": "Website udah jadi, berarti beres?",
+  "pillar": "mitos vs fakta website",
+  "post_at": "2026-12-18T19:00:00",
+  "caption": "Website udah jadi, berarti beres? Belum tentu 👀\n\nMinggu depan libur panjang: Kamis 24 Des cuti bersama, Jumat 25 Des Natal, lanjut Sabtu–Minggu. Kalau jam bukamu ikut berubah, info di website juga harus ikut diganti.\n\nUpdate 4 hal ini sebelum libur:\n✅ Jam buka 24–27 Des\n✅ Batas akhir pesan & kirim\n✅ Stok dan harga terbaru\n✅ Jam khusus di Profil Bisnis Google\n\nBiar pelanggan nggak udah sampai depan toko, eh ternyata tutup 😅\n\nBingung mulai dari mana? Komen CEK 👇\n\n#websiteumkm #mitosvsfakta #umkmindonesia #liburnatal #tipsbisnis #jasawebsite #bisnistangerang #nexorastudio",
+  "scenes": [
+    {"type": "hook", "dur": 3.8, "kicker": "MITOS VS FAKTA", "text": "Website udah jadi, berarti *beres?*", "caption": "Ujiannya datang *minggu depan*.", "vo": "Website udah jadi, berarti beres? Tunggu libur minggu depan."},
+    {"type": "calendar", "dur": 5.2, "title": "Desember 2026", "from": "2026-12-14", "weeks": 3, "today": "2026-12-18", "marks": [{"date": "2026-12-24"}, {"date": "2026-12-25", "color": "red"}, {"date": "2026-12-26"}, {"date": "2026-12-27"}], "legend": [{"text": "Natal", "color": "red"}, {"text": "Cuti bersama & akhir pekan"}], "caption": "24–27 Des *libur panjang*. Jam bukamu ikut berubah?", "vo": "Dua puluh empat sampai dua puluh tujuh Desember libur panjang. Jam bukamu berubah?"},
+    {"type": "chat", "dur": 4.6, "messages": [{"text": "Kak, hari ini buka?"}, {"text": "Di website tulisannya buka"}, {"text": "Aku udah di depan, kok tutup?"}, {"text": "Maaf kak, infonya lupa diganti", "me": true}], "caption": "Info lama bikin pelanggan *kecewa*.", "vo": "Kalau infonya lupa diganti, pelanggan udah sampai depan toko, ternyata tutup."},
+    {"type": "myth", "dur": 4.6, "myth": "Sekali online, tinggal dibiarkan aja", "fact": "Info toko berubah, *website ikut diubah*", "caption": "Website itu kayak *etalase*. Harus dirapikan terus.", "vo": "Website itu kayak etalase. Infonya perlu diganti tiap ada yang berubah."},
+    {"type": "list", "dur": 6.3, "title": "Update sebelum libur:", "items": ["Jam buka 24–27 Des", "Batas akhir pesan & kirim", "Stok & harga terbaru", "Jam khusus di Profil Google"], "caption": "Empat info ini *dicek dulu* sebelum tanggal 24.", "vo": "Sebelum libur, update empat ini: jam buka, batas kirim, stok, dan jam khusus Google."},
+    {"type": "cta", "dur": 3.9, "button": "Komen CEK", "caption": "Bingung mulai dari mana? Komen *CEK*.", "vo": "Bingung mulai dari mana? Komen CEK, kita cek bareng."}
+  ]
+}

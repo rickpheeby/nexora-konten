@@ -48,6 +48,7 @@ Durasi total 20–30 detik, 5–7 scene. Tipe scene (field tambahan):
 | `qa` | `title` (opsional), `items: [...]` (maks. 4, ≤ 26 karakter supaya 1 baris), `okLabel` (opsional) — checklist yang berubah dari "CEK..." ke "✓ OK" |
 | `profile` | `name`, `initials`/`tag` (opsional), `rows: [[label, nilai], ...]` (maks. 4, nilai ≤ 26 karakter), `stamp` (default "FIKTIF") — kartu "berkas kasus" untuk studi kasus bisnis fiktif |
 | `slots` | `title` (opsional), `rows: [{label, fill, status?}]` (maks. 4; `fill` 0–1, `fill: 1` berubah jadi chip merah "PENUH"), `fullLabel`/`openLabel` (opsional) — papan kuota/slot yang terisi |
+| `calendar` | `from` (tanggal Senin, "YYYY-MM-DD"), `weeks` (maks. 4, default 3), `marks: [{date, color?}]` (default emas, `color: "red"` = merah; menyala satu per satu sesuai urutan), `title`/`today` (tanggal sebelumnya diredupkan)/`legend: [{text, color?}]` (opsional, maks. 2) |
 | `cta` | `button` (mis. "Komen WEBSITE"), `handle` (opsional) |
 
 Setiap scene juga boleh punya field `vo`: naskah voiceover pria, santai, kira-kira 2,5 kata per detik

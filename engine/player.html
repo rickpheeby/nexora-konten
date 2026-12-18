@@ -119,6 +119,16 @@ body{font-family:P,I,sans-serif;color:var(--silver)}
 .sl .tr i.full{background:linear-gradient(90deg,#C23A3F,#FF6B70)}
 .sl .ch{text-align:center;font:600 26px I;letter-spacing:.08em;padding:12px 10px;border-radius:99px;background:#22305A;color:#AEB7C8}
 .sl .ch.full{background:#E5484D;color:#fff}
+.cal .wk{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-top:12px}
+.cal .wk span{text-align:center;font:600 24px I;letter-spacing:.06em;color:var(--mut);padding:8px 0}
+.cal .dy{position:relative;height:118px;border-radius:24px;background:#1A2650;display:grid;place-items:center;font:600 42px I;color:#C4CAD8}
+.cal .dy.past{opacity:.35}
+.cal .dy i{position:absolute;inset:0;border-radius:24px;background:linear-gradient(135deg,#F1CE84,#B98A3C)}
+.cal .dy i.red{background:linear-gradient(135deg,#FF6B70,#C23A3F)}
+.cal .dy u{position:relative;text-decoration:none}
+.cal .lg{display:flex;gap:34px;margin-top:30px;font:500 30px I;color:var(--silver)}
+.cal .lg span{display:flex;align-items:center;gap:14px}
+.cal .lg b{width:26px;height:26px;border-radius:8px;background:var(--gold)}.cal .lg b.red{background:#E5484D}
 .hn{position:absolute;transform-origin:center;white-space:nowrap;font:600 38px I;background:#1B2750;border:1px solid var(--line);padding:22px 32px;border-radius:99px}
 </style></head>
 <body>
@@ -357,6 +367,32 @@ const T = {
         ch.textContent = full ? (d.fullLabel || 'PENUH') : (r.status || d.openLabel || 'MASIH ADA');
         if (full) pop(ch, prog(t, a + 1.3, .3)); else { ch.style.opacity = 1; ch.style.transform = ''; }
       });
+    };
+  },
+  calendar(d, st) {
+    // week grid starting on a Monday (d.from); marked dates flip to gold/red one by one
+    const DAY = 864e5, t0 = Date.parse(d.from + 'T00:00:00Z'), iso = (i) => new Date(t0 + i * DAY).toISOString().slice(0, 10);
+    const c = st.appendChild(h(`<div class="card cal">${d.title ? `<div class="lab" style="margin:0 0 14px;font-weight:700;color:#fff">${esc(d.title)}</div>` : ''}<div class="wk">${['SEN', 'SEL', 'RAB', 'KAM', 'JUM', 'SAB', 'MIN'].map((x) => `<span>${x}</span>`).join('')}</div></div>`));
+    const marks = d.marks || [], rows = [], cells = [];
+    for (let w = 0; w < Math.min(4, d.weeks || 3); w++) {
+      const r = c.appendChild(h('<div class="wk"></div>')); rows.push(r);
+      for (let k = 0; k < 7; k++) {
+        const x = iso(w * 7 + k), mi = marks.findIndex((m) => m.date === x);
+        const e = r.appendChild(h(`<div class="dy${d.today && x < d.today ? ' past' : ''}">${mi >= 0 ? `<i class="${marks[mi].color === 'red' ? 'red' : ''}"></i>` : ''}<u>${+x.slice(8)}</u></div>`));
+        if (mi >= 0) cells.push({ e, mi, f: e.querySelector('i'), u: e.querySelector('u'), red: marks[mi].color === 'red' });
+      }
+    }
+    const lg = d.legend ? c.appendChild(h(`<div class="lg">${d.legend.map((l) => `<span><b class="${l.color === 'red' ? 'red' : ''}"></b>${esc(l.text)}</span>`).join('')}</div>`)) : null;
+    const a0 = 1, gap = Math.min(.35, (d._dur - 2.4) / Math.max(1, marks.length));
+    return (t) => {
+      show(c, prog(t, 0, .4), 60);
+      rows.forEach((r, i) => show(r, prog(t, .25 + i * .15, .35), 24));
+      cells.forEach(({ e, mi, f, u, red }) => {
+        const p = prog(t, a0 + mi * gap, .35);
+        f.style.opacity = cl(p * 3); f.style.transform = `scale(${.5 + .5 * back(p)})`;
+        u.style.color = p > .3 ? (red ? '#fff' : '#070B18') : '';
+      });
+      if (lg) show(lg, prog(t, a0 + marks.length * gap, .4), 20);
     };
   },
   cta(d, st) {
