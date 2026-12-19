@@ -1,0 +1,85 @@
+{
+  "title": "Websitemu bikin yakin atau curiga?",
+  "pillar": "tips website UMKM",
+  "post_at": "2026-12-19T19:00:00",
+  "caption": "Websitemu bikin pembeli yakin, atau malah curiga? 🤔\n\nMusim belanja akhir tahun, lagi banyak peringatan soal toko online palsu. Salah satu cirinya: alamat, kontak, dan ketentuan transaksinya nggak jelas. Jadi wajar kalau calon pembeli ngecek dulu sebelum transfer.\n\nBiar tokomu nggak ikut dicurigai, pastikan ini ada di website:\n✅ Alamat & peta lokasi\n✅ Nomor WhatsApp yang aktif\n✅ Foto produk asli, bukan comotan\n✅ Aturan kirim & retur\n✅ Total harga + nama rekening yang jelas sebelum bayar\n\nMau websitemu dicek udah bikin yakin atau belum? Komen YAKIN 👇\n\n#websiteumkm #tipsumkm #umkmindonesia #belanjaaman #jasawebsite #jualanonline #bisnistangerang #nexorastudio",
+  "scenes": [
+    {
+      "type": "hook",
+      "dur": 3.3,
+      "kicker": "TIPS WEBSITE UMKM",
+      "text": "Websitemu bikin *yakin* atau curiga?",
+      "caption": "Pembeli menilai *sebelum* transfer.",
+      "vo": "Websitemu bikin pembeli yakin, atau malah curiga?"
+    },
+    {
+      "type": "search",
+      "dur": 4.6,
+      "query": "toko bisnismu asli atau palsu?",
+      "results": [
+        {
+          "url": "forum belanja",
+          "title": "Ada yang pernah beli di Bisnismu?"
+        },
+        {
+          "url": "bisnismu.id",
+          "title": "Bisnismu - Alamat, Kontak, Cara Pesan"
+        }
+      ],
+      "highlight": 1,
+      "caption": "Musim belanja, pembeli *ngecek tokomu* dulu.",
+      "vo": "Lagi banyak peringatan soal toko palsu. Wajar kalau pembeli ngecek dulu."
+    },
+    {
+      "type": "compare",
+      "dur": 5.5,
+      "beforeLabel": "BIKIN CURIGA",
+      "afterLabel": "BIKIN YAKIN",
+      "before": "Cuma foto produk, tanpa alamat",
+      "after": "Alamat, kontak & aturan jelas",
+      "caption": "Info toko kosong = *salah satu ciri* toko palsu.",
+      "vo": "Salah satu ciri toko palsu: alamat, kontak, dan aturannya nggak jelas."
+    },
+    {
+      "type": "meter",
+      "dur": 6.8,
+      "items": [
+        "Alamat & peta lokasi",
+        "Nomor WhatsApp aktif",
+        "Foto produk asli",
+        "Aturan kirim & retur"
+      ],
+      "caption": "Pasang *empat info ini* di websitemu.",
+      "vo": "Jadi, pasang empat ini: alamat, nomor aktif, foto produk asli, sama aturan retur."
+    },
+    {
+      "type": "order",
+      "dur": 4.6,
+      "title": "Sebelum bayar",
+      "rows": [
+        [
+          "Paket hampers",
+          "Rp185.000"
+        ],
+        [
+          "Ongkir Tangerang",
+          "Rp15.000"
+        ],
+        [
+          "Rekening a.n.",
+          "Nama usahamu"
+        ]
+      ],
+      "total": "Rp200.000",
+      "caption": "Total & *nama rekening* kelihatan sebelum transfer.",
+      "vo": "Terus, tampilkan total harga dan nama rekeningnya sebelum pembeli transfer."
+    },
+    {
+      "type": "cta",
+      "dur": 3.8,
+      "button": "Komen YAKIN",
+      "caption": "Mau websitemu dicek? Komen *YAKIN*.",
+      "vo": "Mau websitemu kami cek? Komen YAKIN, ya."
+    }
+  ]
+}

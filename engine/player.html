@@ -23,7 +23,7 @@ body{font-family:P,I,sans-serif;color:var(--silver)}
 .cap{position:absolute;left:80px;right:150px;top:1230px;font-weight:700;font-size:66px;line-height:1.12;letter-spacing:-.5px}
 .cap span{color:rgba(233,237,243,.28)}
 .cap span.on{color:#fff}.cap span.g.on{color:var(--gold)}
-.big{font-weight:700;font-size:112px;line-height:1.02;letter-spacing:-2px;background:linear-gradient(180deg,#fff 30%,#AEB7C8);-webkit-background-clip:text;color:transparent}
+.big{padding-bottom:.14em;font-weight:700;font-size:112px;line-height:1.02;letter-spacing:-2px;background:linear-gradient(180deg,#fff 30%,#AEB7C8);-webkit-background-clip:text;color:transparent}
 .big em{font-style:normal;background:linear-gradient(180deg,#F1CE84,#B98A3C);-webkit-background-clip:text;color:transparent}
 .kicker{display:inline-block;align-self:flex-start;font:600 28px I;color:#070B18;background:var(--gold);padding:10px 20px;border-radius:10px;margin-bottom:34px}
 .card{background:linear-gradient(180deg,#141F42,#0E1631);border:1px solid var(--line);border-radius:36px;padding:40px;box-shadow:0 40px 80px rgba(0,0,0,.35)}
@@ -129,6 +129,12 @@ body{font-family:P,I,sans-serif;color:var(--silver)}
 .cal .lg{display:flex;gap:34px;margin-top:30px;font:500 30px I;color:var(--silver)}
 .cal .lg span{display:flex;align-items:center;gap:14px}
 .cal .lg b{width:26px;height:26px;border-radius:8px;background:var(--gold)}.cal .lg b.red{background:#E5484D}
+.mt{padding:36px 44px 30px}
+.mt .gw{position:relative;width:640px;height:350px;margin:0 auto}
+.mt .gw svg{width:640px;height:350px;display:block}
+.mt .gl{text-align:center;font:700 62px/1 P;letter-spacing:.04em;margin:22px 0 18px}
+.mt .mr{display:flex;align-items:center;gap:22px;font:500 38px/1.2 P;padding:17px 0;border-top:1px solid var(--line)}
+.mt .mr .ck{width:50px;height:50px;font-size:28px}
 .hn{position:absolute;transform-origin:center;white-space:nowrap;font:600 38px I;background:#1B2750;border:1px solid var(--line);padding:22px 32px;border-radius:99px}
 </style></head>
 <body>
@@ -393,6 +399,28 @@ const T = {
         u.style.color = p > .3 ? (red ? '#fff' : '#070B18') : '';
       });
       if (lg) show(lg, prog(t, a0 + marks.length * gap, .4), 20);
+    };
+  },
+  meter(d, st) {
+    // trust gauge: every ticked item pushes the needle from "CURIGA" to "YAKIN"
+    const c = st.appendChild(h(`<div class="card mt"><div class="gw"><svg viewBox="0 0 640 350">
+<path d="M50 320 A270 270 0 0 1 590 320" fill="none" stroke="#22305A" stroke-width="44" stroke-linecap="round"/>
+<path class="f" d="M50 320 A270 270 0 0 1 590 320" fill="none" stroke-width="44" stroke-linecap="round" pathLength="100"/>
+<g class="n"><path d="M308 320 L320 110 L332 320 Z" fill="#E9EDF3"/></g><circle cx="320" cy="320" r="26" fill="#E9EDF3"/><circle cx="320" cy="320" r="10" fill="#0E1631"/></svg></div><div class="gl"></div></div>`));
+    const f = c.querySelector('.f'), n = c.querySelector('.n'), gl = c.querySelector('.gl');
+    const rs = d.items.slice(0, 4).map((x) => c.appendChild(h(`<div class="mr"><span class="ck">✓</span><span>${esc(x)}</span></div>`)));
+    const a0 = d.start ?? 1, gap = Math.min(1, (d._dur - a0 - 1.2) / Math.max(1, rs.length));
+    const RED = [229, 72, 77], GOLD = [217, 174, 91];
+    return (t) => {
+      show(c, prog(t, 0, .4), 60);
+      const done = rs.reduce((s, _, i) => s + eo(prog(t, a0 + i * gap, .5)), 0) / rs.length;
+      const v = .1 * eo(prog(t, .2, .5)) + .86 * done + .006 * Math.sin(t * 7);
+      const k = cl((done - .2) / .6), col = `rgb(${RED.map((r, i) => Math.round(r + (GOLD[i] - r) * k)).join(',')})`;
+      f.setAttribute('stroke', col); f.setAttribute('stroke-dasharray', `${v * 100} 200`);
+      n.setAttribute('transform', `rotate(${-90 + 180 * v} 320 320)`);
+      gl.textContent = done < .3 ? (d.lowLabel || 'CURIGA') : done < .95 ? (d.midLabel || 'MASIH RAGU') : (d.highLabel || 'YAKIN');
+      gl.style.color = col;
+      rs.forEach((r, i) => { const p = prog(t, a0 + i * gap, .35); r.style.opacity = .3 + .7 * eo(p); pop(r.querySelector('.ck'), p); });
     };
   },
   cta(d, st) {
