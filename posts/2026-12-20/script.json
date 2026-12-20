@@ -1,0 +1,94 @@
+{
+  "title": "AI kenal tokomu nggak?",
+  "pillar": "tools AI untuk bisnis",
+  "post_at": "2026-12-20T19:00:00",
+  "caption": "Coba buka AI, terus tanya soal tokomu 👀\n\nPembeli sekarang mulai nanya ke AI sebelum belanja. Kalau harga cuma \"cek DM\" dan jam buka beda-beda, AI susah kasih jawaban yang benar.\n\nYang bisa kamu rapikan hari ini:\n✅ Harga ditulis sebagai teks, bukan cuma di gambar\n✅ Jam buka sama di website, IG & Google\n✅ Area kirim jelas\n✅ Cara pesan gampang ditemukan\n\nNggak ada jaminan AI pasti merekomendasikan tokomu, tapi info yang jelas bantu AI dan pembeli sekaligus.\n\nData di video: laporan e-Conomy SEA 2026 (Google, Temasek, Bain).\n\nMau tokomu kami tes bareng? Komen TES 👇\n\n#aiuntukbisnis #umkmindonesia #websiteumkm #tipsumkm #jualanonline #jasawebsite #bisnistangerang #nexorastudio",
+  "scenes": [
+    {
+      "type": "hook",
+      "dur": 3.8,
+      "kicker": "TES 1 MENIT",
+      "text": "AI *kenal* tokomu nggak?",
+      "sub": "Buka AI, terus tanya soal tokomu",
+      "caption": "Pembeli mulai *nanya ke sana*.",
+      "vo": "Coba tanya AI soal tokomu. Kira-kira dia kenal, nggak?"
+    },
+    {
+      "type": "prompt",
+      "dur": 5.5,
+      "label": "CONTOH: PEMBELI NANYA KE AI",
+      "prompt": "Toko kue di Tangerang yang bisa kirim besok? Harganya berapa?",
+      "reply": "Ada beberapa pilihan. Untuk Bisnismu, aku nggak menemukan harga dan area kirimnya.",
+      "caption": "Tokomu disebut, tapi *infonya kosong*.",
+      "vo": "Misalnya pembeli nanya toko kue. Tokomu disebut, tapi harga sama area kirimnya nggak ketemu."
+    },
+    {
+      "type": "scan",
+      "dur": 5.2,
+      "mode": "miss",
+      "title": "AI cari info tokomu",
+      "rows": [
+        [
+          "HARGA",
+          "Cuma \"cek DM ya kak\""
+        ],
+        [
+          "JAM BUKA",
+          "Beda di IG & Google"
+        ],
+        [
+          "AREA KIRIM",
+          "Nggak ditulis"
+        ],
+        [
+          "CARA PESAN",
+          "Link sudah mati"
+        ]
+      ],
+      "caption": "AI menjawab dari info yang *ketemu online*.",
+      "vo": "Soalnya harga cuma cek DM, jam buka beda-beda. AI jadi bingung jawabnya."
+    },
+    {
+      "type": "counter",
+      "dur": 5.1,
+      "from": 0,
+      "to": 84,
+      "suffix": "%",
+      "label": "pengguna AI di Indonesia terbuka dibantu AI saat belanja",
+      "caption": "Sumber: *e-Conomy SEA 2026*, Google, Temasek & Bain.",
+      "vo": "Padahal, delapan puluh empat persen pengguna AI di Indonesia terbuka belanja dibantu AI."
+    },
+    {
+      "type": "scan",
+      "dur": 6.6,
+      "title": "Tulis jelas di website",
+      "rows": [
+        [
+          "HARGA",
+          "Mulai Rp85.000"
+        ],
+        [
+          "JAM BUKA",
+          "08.00–17.00"
+        ],
+        [
+          "AREA KIRIM",
+          "Jakarta & Tangerang"
+        ],
+        [
+          "CARA PESAN",
+          "Tombol WhatsApp"
+        ]
+      ],
+      "caption": "Tulis sebagai *teks*, bukan cuma di gambar. Samakan di Google.",
+      "vo": "Jadi, tulis jelas di website: harga, jam buka, area kirim, cara pesan. Samakan juga di Google."
+    },
+    {
+      "type": "cta",
+      "dur": 3.6,
+      "button": "Komen TES",
+      "caption": "Mau tokomu kami tes bareng? Komen *TES*.",
+      "vo": "Mau tokomu kami tes bareng? Komen TES, ya."
+    }
+  ]
+}

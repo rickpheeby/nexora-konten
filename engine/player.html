@@ -135,6 +135,17 @@ body{font-family:P,I,sans-serif;color:var(--silver)}
 .mt .gl{text-align:center;font:700 62px/1 P;letter-spacing:.04em;margin:22px 0 18px}
 .mt .mr{display:flex;align-items:center;gap:22px;font:500 38px/1.2 P;padding:17px 0;border-top:1px solid var(--line)}
 .mt .mr .ck{width:50px;height:50px;font-size:28px}
+.scn{position:relative;padding:44px 44px 34px;overflow:hidden}
+.scn .sh{display:flex;align-items:center;gap:22px;padding-bottom:26px;border-bottom:2px dashed var(--line)}
+.scn .sh b{font:700 46px/1.15 P;color:#fff}
+.scn .sh i{flex:none;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F1CE84,#B98A3C);display:grid;place-items:center}
+.scn .sr2{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0;border-bottom:1px solid var(--line)}
+.scn .sr2:last-of-type{border:0}
+.scn .sr2 small{display:block;font:600 24px I;letter-spacing:.08em;color:var(--mut);margin-bottom:4px}
+.scn .sr2 b{display:block;font:500 40px/1.2 P;color:#fff}
+.scn .sr2 u{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 34px I;text-decoration:none;background:var(--gold);color:#070B18}
+.scn.miss .sr2 u{background:#E5484D;color:#fff}.scn.miss .sr2 b{color:#FF9A9E}
+.scn .beam{position:absolute;left:0;right:0;height:120px;background:linear-gradient(180deg,rgba(217,174,91,0),rgba(217,174,91,.28));border-bottom:4px solid var(--gold)}
 .hn{position:absolute;transform-origin:center;white-space:nowrap;font:600 38px I;background:#1B2750;border:1px solid var(--line);padding:22px 32px;border-radius:99px}
 </style></head>
 <body>
@@ -421,6 +432,27 @@ const T = {
       gl.textContent = done < .3 ? (d.lowLabel || 'CURIGA') : done < .95 ? (d.midLabel || 'MASIH RAGU') : (d.highLabel || 'YAKIN');
       gl.style.color = col;
       rs.forEach((r, i) => { const p = prog(t, a0 + i * gap, .35); r.style.opacity = .3 + .7 * eo(p); pop(r.querySelector('.ck'), p); });
+    };
+  },
+  scan(d, st) {
+    // an AI "reads" the shop's info: a beam sweeps down, each row resolves to found (gold) or missing (red)
+    const miss = d.mode === 'miss';
+    const c = st.appendChild(h(`<div class="card scn${miss ? ' miss' : ''}"><div class="sh"><i><svg width="40" height="40" viewBox="0 0 24 24"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z" fill="#070B18"/></svg></i><b>${esc(d.title || 'AI baca info tokomu')}</b></div></div>`));
+    const rs = (d.rows || []).slice(0, 4).map((r) => c.appendChild(h(`<div class="sr2"><div><small>${esc(r[0])}</small><b>${esc(r[1])}</b></div><u>${miss ? '✕' : '✓'}</u></div>`)));
+    const beam = c.appendChild(h('<div class="beam"></div>'));
+    const a0 = .5, gap = Math.min(d.gap || .8, (d._dur - a0 - 1.2) / Math.max(1, rs.length));
+    return (t) => {
+      show(c, prog(t, 0, .4), 60);
+      const bp = prog(t, a0, gap * rs.length);
+      const y0 = rs[0].offsetTop, y1 = c.clientHeight;
+      beam.style.top = (y0 + (y1 - y0) * bp - 120) + 'px';
+      beam.style.opacity = bp <= 0 || bp >= 1 ? 0 : 1;
+      rs.forEach((r, i) => {
+        const p = prog(t, a0 + (i + .6) * gap, .3);
+        r.querySelector('small').style.opacity = .5 + .5 * eo(p);
+        const b = r.querySelector('b'); b.style.opacity = eo(p); b.style.transform = `translateX(${(1 - eo(p)) * -30}px)`;
+        pop(r.querySelector('u'), p);
+      });
     };
   },
   cta(d, st) {
