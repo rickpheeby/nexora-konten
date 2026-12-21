@@ -1,0 +1,20 @@
+{
+  "title": "Kenapa kami tes website di sinyal lemot?",
+  "pillar": "behind-the-scenes NEXORA",
+  "post_at": "2026-12-21T19:00:00",
+  "caption": "Kenapa kami tes website di sinyal lemot? 📶\n\nKarena pembelimu nggak selalu buka dari WiFi kencang. Bisa jadi lagi di jalan, di rest area, atau di kampung halaman. Apalagi libur Nataru ini trafik internet nasional diproyeksikan naik hingga 15%.\n\nYang kami rapikan sebelum website dibagikan:\n✅ Foto dikecilkan dulu\n✅ Tombol WhatsApp muncul duluan\n✅ Harga ditulis sebagai teks, bukan gambar\n✅ Video nggak muter otomatis\n\nCoba tes punyamu: matikan WiFi, buka di mode penyamaran, hitung sampai lima.\n\nMasih muter? Komen RINGAN 👇\n\n(Perbandingan di video cuma ilustrasi. Sumber data trafik: Suara.com, 19 Des 2026)\n\n#behindthescenes #websiteumkm #jasawebsite #umkmindonesia #tipsumkm #liburnataru #bisnistangerang #nexorastudio",
+  "scenes": [
+    {"type": "hook", "dur": 3.4, "kicker": "BEHIND THE SCENES", "text": "Kenapa kami tes website di *sinyal lemot?*", "caption": "Pembelimu nggak selalu *pakai WiFi*.",
+     "vo": "Kenapa kami sengaja tes website di sinyal lemot?"},
+    {"type": "race", "dur": 5.8, "slow": {"label": "Foto mentah"}, "fast": {"label": "Foto dikecilkan"}, "item": "Hampers", "price": "Rp185rb", "caption": "Sinyal sama. Yang satu *sudah siap dipesan*.",
+     "vo": "Soalnya gini. Di sinyal yang sama, foto mentah masih muter, yang ringan udah kebuka."},
+    {"type": "counter", "dur": 5.4, "from": 0, "to": 15, "prefix": "+", "suffix": "%", "label": "trafik internet diproyeksikan naik hingga segini saat libur Nataru", "caption": "Pembelimu bisa lagi *di jalan*. Sumber: Suara.com",
+     "vo": "Apalagi libur Nataru ini, trafik internet diproyeksikan naik sampai lima belas persen."},
+    {"type": "list", "dur": 6.2, "title": "Yang kami rapikan", "items": ["Foto dikecilkan dulu", "Tombol WhatsApp duluan", "Harga ditulis teks", "Video nggak muter otomatis"], "caption": "Biar *cepat kebuka*, di mana pun pembelinya.",
+     "vo": "Jadi, foto kami kecilkan, tombol WhatsApp muncul duluan, harga ditulis teks, video nggak muter otomatis."},
+    {"type": "qa", "dur": 5.2, "title": "Giliran websitemu:", "items": ["Matikan WiFi", "Buka mode penyamaran", "Hitung sampai lima"], "caption": "Tes sendiri, *nggak sampai semenit*.",
+     "vo": "Coba tes punyamu. Matikan WiFi, buka mode penyamaran, hitung sampai lima."},
+    {"type": "cta", "dur": 3.8, "button": "Komen RINGAN", "caption": "Masih muter? Komen *RINGAN*.",
+     "vo": "Masih muter? Komen RINGAN, nanti kami bantu cek."}
+  ]
+}

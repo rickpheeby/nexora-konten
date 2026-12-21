@@ -51,6 +51,7 @@ Durasi total 20–30 detik, 5–7 scene. Tipe scene (field tambahan):
 | `calendar` | `from` (tanggal Senin, "YYYY-MM-DD"), `weeks` (maks. 4, default 3), `marks: [{date, color?}]` (default emas, `color: "red"` = merah; menyala satu per satu sesuai urutan), `title`/`today` (tanggal sebelumnya diredupkan)/`legend: [{text, color?}]` (opsional, maks. 2) |
 | `meter` | `items: [...]` (maks. 4, ≤ 28 karakter), `lowLabel`/`midLabel`/`highLabel` (opsional, default "CURIGA"/"MASIH RAGU"/"YAKIN"), `start` (detik item pertama, default 1) — jarum pengukur kepercayaan yang naik tiap item tercentang |
 | `scan` | `title`, `rows: [[label, isi], ...]` (maks. 4, isi ≤ 26 karakter), `mode: "miss"` (merah/silang, info tidak ketemu; tanpa `mode` = emas/centang), `gap` (opsional, detik per baris) — AI "membaca" info toko dengan garis pindai |
+| `race` | `slow: {label}`, `fast: {label}`, `title` (default "SINYAL LEMOT"), `item`/`price`/`button`/`note`/`ready` (opsional) — dua HP di sinyal yang sama: kiri masih muter, kanan sudah siap pesan (berlabel ILUSTRASI) |
 | `cta` | `button` (mis. "Komen WEBSITE"), `handle` (opsional) |
 
 Setiap scene juga boleh punya field `vo`: naskah voiceover pria, santai, kira-kira 2,5 kata per detik

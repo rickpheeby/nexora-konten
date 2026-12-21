@@ -146,6 +146,20 @@ body{font-family:P,I,sans-serif;color:var(--silver)}
 .scn .sr2 u{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 34px I;text-decoration:none;background:var(--gold);color:#070B18}
 .scn.miss .sr2 u{background:#E5484D;color:#fff}.scn.miss .sr2 b{color:#FF9A9E}
 .scn .beam{position:absolute;left:0;right:0;height:120px;background:linear-gradient(180deg,rgba(217,174,91,0),rgba(217,174,91,.28));border-bottom:4px solid var(--gold)}
+.rc{position:relative}
+.rc .sg{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px;font:600 28px I;letter-spacing:.08em;color:#FF9A9E}
+.rc .sg span{display:flex;align-items:center;gap:18px}.rc .sg small{font:500 24px I;letter-spacing:.06em;color:var(--mut)}
+.rc .two{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.rc h4{font:600 30px I;text-align:center;margin-top:26px;color:var(--mut)}.rc .fast h4{color:var(--gold)}
+.rc .mp{position:relative;height:556px;border-radius:48px;background:#0A1128;border:3px solid rgba(233,237,243,.3);padding:26px 22px;overflow:hidden}
+.rc .fast .mp{border-color:rgba(217,174,91,.75)}
+.rc .pb{height:12px;border-radius:99px;background:#1B2750;overflow:hidden;margin-bottom:22px}.rc .pb i{display:block;height:100%;background:#E5484D}.rc .fast .pb i{background:var(--gold)}
+.rc .im{position:relative;height:270px;border-radius:26px;background:#1A2650;overflow:hidden}
+.rc .im .pic{position:absolute;inset:0;background:linear-gradient(135deg,#F1CE84,#B98A3C);display:grid;place-items:center}
+.rc .ln{height:58px;margin-top:20px;border-radius:16px;background:#1A2650;font:600 28px I;display:flex;align-items:center;justify-content:space-between;padding:0 18px;color:#fff}
+.rc .ln b{color:var(--gold);font-weight:600}
+.rc .bt{height:84px;margin-top:20px;border-radius:99px;background:#1A2650;display:grid;place-items:center;font:600 28px I;color:#fff}
+.rc .sp{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;border-radius:50%;border:9px solid rgba(233,237,243,.18);border-top-color:#E9EDF3}
 .hn{position:absolute;transform-origin:center;white-space:nowrap;font:600 38px I;background:#1B2750;border:1px solid var(--line);padding:22px 32px;border-radius:99px}
 </style></head>
 <body>
@@ -454,6 +468,29 @@ const T = {
         pop(r.querySelector('u'), p);
       });
     };
+  },
+  race(d, st) {
+    // two phones on the same slow signal: the heavy page keeps loading while the light one is ready to order
+    const A = d.slow || {}, B = d.fast || {};
+    const pic = '<svg width="150" height="150" viewBox="0 0 100 100"><rect x="16" y="44" width="68" height="44" rx="5" fill="#0E1631"/><rect x="11" y="32" width="78" height="17" rx="5" fill="#17275A"/><rect x="45" y="32" width="10" height="56" fill="#E9EDF3"/><path d="M50 32C40 8 22 16 30 27c4 5 13 5 20 5zM50 32c10-24 28-16 20-5-4 5-13 5-20 5z" fill="none" stroke="#E9EDF3" stroke-width="5"/></svg>';
+    const phone = (x, cls) => `<div class="${cls}"><div class="mp"><div class="pb"><i></i></div><div class="im"><div class="pic">${pic}</div><div class="sp"></div></div><div class="ln"><span>${esc(d.item || 'Hampers')}</span><b>${esc(d.price || 'Rp185rb')}</b></div><div class="bt">${esc(d.button || 'Pesan via WA')}</div></div><h4>${esc(x.label || '')}</h4></div>`;
+    const c = st.appendChild(h(`<div class="rc"><div class="sg"><span><svg width="52" height="40" viewBox="0 0 52 40"><rect x="0" y="28" width="9" height="12" rx="3" fill="#FF6B70"/><rect x="14" y="19" width="9" height="21" rx="3" fill="#33416E"/><rect x="28" y="10" width="9" height="30" rx="3" fill="#33416E"/><rect x="42" y="0" width="9" height="40" rx="3" fill="#33416E"/></svg>${esc(d.title || 'SINYAL LEMOT')}</span><small>${esc(d.note || 'ILUSTRASI')}</small></div><div class="two">${phone(A, 'slow')}${phone(B, 'fast')}</div></div>`));
+    const wire = (e, end) => {
+      const q = (k) => e.querySelector(k), bar = q('.pb i'), im = q('.pic'), sp = q('.sp'), ln = q('.ln'), bt = q('.bt');
+      return (t) => {
+        const p = eo(prog(t, .6, end)) , r = cl(p * 1.02);
+        bar.style.width = r * 100 + '%';
+        im.style.clipPath = `inset(0 0 ${(1 - cl((r - .25) / .55)) * 100}% 0)`;
+        sp.style.opacity = r > .82 ? 0 : 1; sp.style.transform = `rotate(${t * 400}deg)`;
+        const f = cl((r - .84) / .1), g = cl((r - .92) / .07);
+        ln.style.color = f > .5 ? '' : 'transparent'; ln.querySelector('b').style.opacity = f;
+        bt.style.color = g > .5 ? '#fff' : 'transparent'; bt.style.background = g > .5 ? '#25A55F' : '';
+        if (g > .5) bt.style.transform = `scale(${1 + .03 * Math.sin(t * 6)})`; else bt.style.transform = '';
+      };
+    };
+    // the slow page never finishes inside the scene: its easing window is much longer
+    const s = wire(c.querySelector('.slow'), d._dur * 3.2), f = wire(c.querySelector('.fast'), d.ready || 1.9);
+    return (t) => { show(c, prog(t, 0, .4), 60); s(t); f(t); };
   },
   cta(d, st) {
     st.classList.add('ctaw');
