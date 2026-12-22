@@ -52,6 +52,7 @@ Durasi total 20–30 detik, 5–7 scene. Tipe scene (field tambahan):
 | `meter` | `items: [...]` (maks. 4, ≤ 28 karakter), `lowLabel`/`midLabel`/`highLabel` (opsional, default "CURIGA"/"MASIH RAGU"/"YAKIN"), `start` (detik item pertama, default 1) — jarum pengukur kepercayaan yang naik tiap item tercentang |
 | `scan` | `title`, `rows: [[label, isi], ...]` (maks. 4, isi ≤ 26 karakter), `mode: "miss"` (merah/silang, info tidak ketemu; tanpa `mode` = emas/centang), `gap` (opsional, detik per baris) — AI "membaca" info toko dengan garis pindai |
 | `race` | `slow: {label}`, `fast: {label}`, `title` (default "SINYAL LEMOT"), `item`/`price`/`button`/`note`/`ready` (opsional) — dua HP di sinyal yang sama: kiri masih muter, kanan sudah siap pesan (berlabel ILUSTRASI) |
+| `story` | `handle`, `text` (`*kata*` = emas, ≤ 20 karakter), `sub` (opsional, ≤ 32), `initials`/`from`/`to` (jam, default 1→24)/`goneAt` (detik)/`goneLabel` (default "HILANG")/`goneText` (opsional) — story IG di HP: jam berjalan sampai 24, lalu story hilang |
 | `cta` | `button` (mis. "Komen WEBSITE"), `handle` (opsional) |
 
 Setiap scene juga boleh punya field `vo`: naskah voiceover pria, santai, kira-kira 2,5 kata per detik

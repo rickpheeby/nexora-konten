@@ -1,0 +1,22 @@
+{
+  "title": "Libur akhir tahun, buka nggak?",
+  "pillar": "studi kasus bisnis fiktif",
+  "post_at": "2026-12-22T19:00:00",
+  "caption": "Libur akhir tahun, tokomu buka nggak? 🤔\n\n(Studi kasus FIKTIF: \"Kilat Wangi\", laundry kiloan di Tangerang. Bisnisnya rekaan, masalahnya sering banget kejadian.)\n\nMasalahnya:\n❌ Jadwal libur cuma diumumin lewat story\n❌ Story hilang setelah 24 jam, yang telat lihat ketinggalan info\n❌ Chat \"besok buka?\" masuk terus, ada yang terlanjur datang\n\nSolusinya: satu halaman jadwal libur di website.\n✅ Tanggal tutup & buka lagi jelas\n✅ Bisa dibuka & dicari kapan aja\n✅ Ada tombol WhatsApp buat yang mau tanya\n\nUpdate sekali, kebaca sampai liburan selesai.\n\nMau dibikinin halaman jadwal kayak gini? Komen JADWAL 👇\n\n#studikasus #liburnataru #websiteumkm #jasawebsite #umkmindonesia #bisnistangerang #laundrykiloan #nexorastudio",
+  "scenes": [
+    {"type": "hook", "dur": 4.0, "kicker": "STUDI KASUS FIKTIF", "text": "Libur akhir tahun, *buka nggak?*", "sub": "Bisnisnya rekaan, bingungnya nyata", "caption": "Pertanyaan yang muncul *tiap tanggal merah*.",
+     "vo": "Studi kasus fiktif. Libur akhir tahun, tokonya buka nggak?"},
+    {"type": "profile", "dur": 4.0, "tag": "STUDI KASUS", "name": "Kilat Wangi", "initials": "KW", "rows": [["USAHA", "Laundry kiloan"], ["AREA", "Kota Tangerang"], ["INFO LIBUR", "Cuma lewat story IG"]], "stamp": "FIKTIF", "caption": "Info libur cuma diumumin *lewat story*.",
+     "vo": "Kenalan sama Kilat Wangi. Info liburnya cuma diumumin lewat story."},
+    {"type": "story", "dur": 5.5, "handle": "laundrymu", "initials": "KW", "text": "Libur *24–26 Des*", "sub": "Ambil cucian sebelum tgl 23 ya!", "caption": "Masalahnya: story *hilang setelah 24 jam*.",
+     "vo": "Masalahnya, story hilang setelah dua puluh empat jam. Telat lihat, ketinggalan info."},
+    {"type": "chat", "dur": 4.0, "messages": [{"text": "Kak, besok buka?"}, {"text": "Cucianku bisa diambil kapan?"}, {"text": "Lho, kok tutup? Udah di depan"}, {"text": "Maaf kak, infonya di story", "me": true}], "caption": "Akhirnya: *chat yang sama*, masuk terus.",
+     "vo": "Akhirnya chat yang sama masuk terus. Ada yang terlanjur datang."},
+    {"type": "search", "dur": 4.5, "query": "laundrymu libur tanggal berapa", "results": [{"url": "laundrymu.id/jadwal-libur", "title": "Jadwal libur akhir tahun"}, {"url": "instagram.com/laundrymu", "title": "Profil Instagram"}], "highlight": 0, "caption": "Solusinya: jadwal libur di website, *bisa dicari kapan aja*.",
+     "vo": "Solusinya, taruh jadwal libur di website. Pelanggan tinggal cari sendiri."},
+    {"type": "compare", "dur": 3.4, "beforeLabel": "STORY IG", "before": "Info libur ikut hilang bareng story", "afterLabel": "HALAMAN WEBSITE", "after": "Jadwal tetap ada, tinggal klik WhatsApp", "caption": "Update *sekali*, kebaca sampai liburan selesai.",
+     "vo": "Update sekali, infonya tetap ada sampai liburan selesai."},
+    {"type": "cta", "dur": 3.0, "button": "Komen JADWAL", "caption": "Mau halaman kayak gini? Komen *JADWAL*.",
+     "vo": "Mau halaman jadwal kayak gini? Komen JADWAL."}
+  ]
+}
