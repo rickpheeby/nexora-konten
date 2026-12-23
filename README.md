@@ -30,11 +30,14 @@ Repo ini menyimpan naskah dan mesin video Reels untuk Instagram **@nexora_websit
 }
 ```
 
+Field opsional `cover_at` (detik) menentukan frame untuk `cover.jpg` (default: detik 1,8 scene pertama).
+
 Durasi total 20–30 detik, 5–7 scene. Tipe scene (field tambahan):
 
 | type | field |
 | --- | --- |
 | `hook` | `text` (judul besar, `*kata*` = emas), `kicker`, `sub` (opsional) |
+| `urlhook` | `url` (alamat panjang yang diketik cepat sampai meluber), `text` (judul, `*kata*` = emas, ≤ 40 karakter), `limit` (penghitung jadi merah di atas angka ini, default 20), `stamp` (default "KEPANJANGAN"), `countLabel` (default "KARAKTER") — pembuka yang langsung bergerak: ketik, cap + getar, judul masuk per kata. Pakai `cover_at` ≈ 3 |
 | `chat` | `messages: [{text, me?}]`, `badge: {from, to, label}` (opsional) |
 | `compare` | `before`, `after`, `beforeLabel`/`afterLabel` (opsional) |
 | `search` | `query`, `results: [{url, title}]`, `highlight` (indeks) |

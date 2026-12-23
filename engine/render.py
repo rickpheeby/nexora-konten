@@ -53,8 +53,8 @@ def main(script_path, only=None):
                 part.rename(dst)
                 print(f'scene {i} ({s["type"]}) {n} frames', flush=True)
             start += s['dur']
-        # cover: middle of the first scene
-        pg.evaluate(f'window.seek({min(scenes[0]["dur"] - .3, 1.8)})')
+        # cover: middle of the first scene, or the script's cover_at (seconds)
+        pg.evaluate(f'window.seek({data.get("cover_at", min(scenes[0]["dur"] - .3, 1.8))})')
         pg.screenshot(path=str(out_dir / 'cover.jpg'), type='jpeg', quality=90)
         b.close()
     lst = tmp / 'list.txt'

@@ -1,11 +1,11 @@
 {
   "title": "Nama domain asal pilih?",
   "pillar": "mitos vs fakta website",
-  "post_at": "2026-12-23T19:00:00",
+  "post_at": "2026-12-23T19:00:00", "cover_at": 3.0,
   "caption": "Nama domain asal pilih? Nanti nyesel pas harus ngeja 😅\n\nDomain itu alamat websitemu. Sekali dipakai di banner, kemasan, dan bio IG, gantinya repot. Jadi jangan termakan 2 mitos ini:\n\n❌ \"Nama panjang nggak masalah\"\n✅ Yang pendek & gampang diucap lebih gampang diingat pelanggan\n\n❌ \"Harus .com biar keren\"\n✅ .id itu domain resmi Indonesia. Minggu lalu (17 Des) PANDI bareng SMESCO sampai bikin workshop domain .id khusus UMKM.\n\nCek dulu sebelum beli:\n✔️ Pendek, 2–3 kata\n✔️ Tanpa strip & angka\n✔️ Sama kayak nama toko / IG\n✔️ Gampang disebut lewat telepon\n\nBingung pilih nama domain? Komen DOMAIN 👇\n\n#domainid #websiteumkm #mitosvsfakta #umkmindonesia #jasawebsite #bisnistangerang #nexorastudio",
   "scenes": [
-    {"type": "hook", "dur": 4.0, "kicker": "MITOS VS FAKTA", "text": "Nama domain asal *pilih?*", "sub": "Dua mitos yang bikin nyesel", "caption": "Domain = *alamat websitemu*. Sekali dipakai, susah diganti.",
-     "vo": "Nama domain asal pilih? Hati-hati, ada dua mitosnya."},
+    {"type": "urlhook", "dur": 4.0, "url": "tokokuebundasari-jaya-abadi-sentosa-official.com", "limit": 20, "stamp": "KEPANJANGAN", "text": "Nama domain asal *pilih?*", "caption": "Pelanggan disuruh ketik ini? *Keburu kabur.*",
+     "vo": "Alamat website sepanjang ini? Pelanggan keburu kabur."},
     {"type": "chat", "dur": 4.8, "messages": [{"text": "Kak, alamat websitenya apa?"}, {"text": "tokokue-bundasari-jaya.com", "me": true}, {"text": "Pakai strip nggak? Di mana?"}, {"text": "Kok nggak ketemu ya kak"}], "caption": "Kalau harus *dieja panjang*, pelanggan keburu nyerah.",
      "vo": "Pelanggan nanya alamat website, kamu harus ngeja panjang, pakai strip pula."},
     {"type": "myth", "dur": 5.5, "num": "01", "myth": "Nama domain panjang nggak masalah", "fact": "Pendek & *gampang diucap* lebih diingat", "caption": "Makin pendek, makin kecil kemungkinan *salah ketik*.",
