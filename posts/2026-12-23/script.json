@@ -1,0 +1,20 @@
+{
+  "title": "Nama domain asal pilih?",
+  "pillar": "mitos vs fakta website",
+  "post_at": "2026-12-23T19:00:00",
+  "caption": "Nama domain asal pilih? Nanti nyesel pas harus ngeja 😅\n\nDomain itu alamat websitemu. Sekali dipakai di banner, kemasan, dan bio IG, gantinya repot. Jadi jangan termakan 2 mitos ini:\n\n❌ \"Nama panjang nggak masalah\"\n✅ Yang pendek & gampang diucap lebih gampang diingat pelanggan\n\n❌ \"Harus .com biar keren\"\n✅ .id itu domain resmi Indonesia. Minggu lalu (17 Des) PANDI bareng SMESCO sampai bikin workshop domain .id khusus UMKM.\n\nCek dulu sebelum beli:\n✔️ Pendek, 2–3 kata\n✔️ Tanpa strip & angka\n✔️ Sama kayak nama toko / IG\n✔️ Gampang disebut lewat telepon\n\nBingung pilih nama domain? Komen DOMAIN 👇\n\n#domainid #websiteumkm #mitosvsfakta #umkmindonesia #jasawebsite #bisnistangerang #nexorastudio",
+  "scenes": [
+    {"type": "hook", "dur": 4.0, "kicker": "MITOS VS FAKTA", "text": "Nama domain asal *pilih?*", "sub": "Dua mitos yang bikin nyesel", "caption": "Domain = *alamat websitemu*. Sekali dipakai, susah diganti.",
+     "vo": "Nama domain asal pilih? Hati-hati, ada dua mitosnya."},
+    {"type": "chat", "dur": 4.8, "messages": [{"text": "Kak, alamat websitenya apa?"}, {"text": "tokokue-bundasari-jaya.com", "me": true}, {"text": "Pakai strip nggak? Di mana?"}, {"text": "Kok nggak ketemu ya kak"}], "caption": "Kalau harus *dieja panjang*, pelanggan keburu nyerah.",
+     "vo": "Pelanggan nanya alamat website, kamu harus ngeja panjang, pakai strip pula."},
+    {"type": "myth", "dur": 5.5, "num": "01", "myth": "Nama domain panjang nggak masalah", "fact": "Pendek & *gampang diucap* lebih diingat", "caption": "Makin pendek, makin kecil kemungkinan *salah ketik*.",
+     "vo": "Mitos pertama: nama panjang nggak masalah. Faktanya, yang pendek lebih gampang diingat."},
+    {"type": "myth", "dur": 5.2, "num": "02", "myth": "Harus .com biar kelihatan keren", "fact": "*.id* itu domain resmi Indonesia", "caption": "Pelangganmu di Indonesia? *.id* udah pas banget.",
+     "vo": "Mitos kedua: harus titik com. Padahal titik id itu domain resmi Indonesia."},
+    {"type": "qa", "dur": 6.2, "title": "Cek sebelum beli domain:", "items": ["Pendek, 2–3 kata", "Tanpa strip & angka", "Sama kayak nama toko/IG", "Gampang disebut di telepon"], "caption": "Empat cek ini *cukup 5 menit*, nyeselnya bisa bertahun-tahun.",
+     "vo": "Sebelum beli, cek ini: pendek, tanpa strip, sama kayak nama IG, gampang disebut."},
+    {"type": "cta", "dur": 3.4, "button": "Komen DOMAIN", "caption": "Bingung pilih nama? Komen *DOMAIN*.",
+     "vo": "Bingung pilih nama? Komen DOMAIN, kita bantu cek."}
+  ]
+}
