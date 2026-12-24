@@ -1,0 +1,20 @@
+{
+  "title": "Mau pesan, tombolnya di mana?",
+  "pillar": "tips website UMKM",
+  "post_at": "2026-12-24T19:00:00",
+  "caption": "Pembeli udah niat pesan, tapi tombolnya nggak ketemu 🫠\n\nMusim pesanan akhir tahun gini, jangan sampai pembeli capek scroll cuma buat nyari tombol pesan. Cek 4 hal ini di websitemu:\n\n✔️ Tombol pesan kelihatan tanpa scroll (nempel di bawah layar HP)\n✔️ Tulisannya jelas: \"Pesan\" / \"Pesan via WhatsApp\"\n✔️ Nyambung ke nomor WA yang aktif\n✔️ Link WA-nya bawa pesan yang udah terisi, pembeli tinggal kirim\n\nMau tombol pesan di websitemu dicek? Komen TOMBOL 👇\n\n#websiteumkm #tipsumkm #umkmindonesia #jualanonline #jasawebsite #bisnistangerang #nexorastudio",
+  "scenes": [
+    {"type": "hook", "dur": 3.2, "kicker": "TIPS WEBSITE UMKM", "text": "Mau pesan, tapi *tombolnya di mana?*", "caption": "Pembeli udah niat, *jangan suruh nyari*.",
+     "vo": "Pembeli udah mau pesan, tapi tombolnya nggak ketemu."},
+    {"type": "scroll", "dur": 5.6, "url": "bisnismu.id", "kicker": "AKHIR TAHUN", "title": "Hampers siap kirim", "button": "Pesan", "swipes": 4, "stamp": "BARU KETEMU", "caption": "Scroll berkali-kali, tombolnya *kecil di paling bawah*.",
+     "vo": "Scroll, scroll, scroll... tombol pesannya baru muncul di paling bawah, kecil pula."},
+    {"type": "compare", "dur": 4.4, "beforeLabel": "BIKIN NYARI", "afterLabel": "LANGSUNG KETEMU", "before": "Tombol pesan di paling bawah halaman", "after": "Tombol pesan nempel di bawah layar HP", "caption": "Bikin tombolnya *ikut terlihat* walau pembeli scroll.",
+     "vo": "Taruh tombol pesan nempel di layar, jadi kelihatan tanpa scroll."},
+    {"type": "chat", "dur": 4.8, "messages": [{"text": "Halo, mau pesan dari website:"}, {"text": "Hampers Paket B, 2 buah"}, {"text": "Kirim ke Tangerang"}, {"text": "Siap kak, langsung dicatat", "me": true}], "caption": "Link WA-nya bawa *pesan siap kirim*, pembeli tinggal tekan.",
+     "vo": "Pakai link WhatsApp yang pesannya udah terisi. Pembeli tinggal kirim."},
+    {"type": "meter", "dur": 6.9, "items": ["Kelihatan tanpa scroll", "Tulisannya jelas: Pesan", "Nyambung ke WA yang aktif", "Pesan WA udah terisi"], "lowLabel": "BINGUNG", "midLabel": "MIKIR-MIKIR", "highLabel": "LANGSUNG PESAN", "caption": "Cek *empat hal ini* di tombol pesanmu.",
+     "vo": "Cek tombolmu: kelihatan tanpa scroll, tulisannya jelas, nomor aktif, dan pesan siap kirim."},
+    {"type": "cta", "dur": 3.4, "button": "Komen TOMBOL", "caption": "Mau tombol pesanmu dicek? Komen *TOMBOL*.",
+     "vo": "Mau tombol pesanmu dicek? Komen TOMBOL."}
+  ]
+}
