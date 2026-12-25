@@ -1,0 +1,18 @@
+{
+  "title": "Chat dibalas AI, tapi ngarang?",
+  "pillar": "tools AI untuk bisnis",
+  "post_at": "2026-12-25T19:00:00",
+  "caption": "Chat dibalas AI, tapi jawabannya ngarang? 😬\n\nLibur akhir tahun gini, makin banyak yang pakai AI buat balas chat pelanggan. Masalahnya, kalau nggak dikasih data, AI bisa nebak sendiri. Sampai janji gratis ongkir yang nggak pernah ada.\n\nBiar aman, siapin ini dulu:\n✅ Contekan resmi: harga, ongkir, jadwal libur, stok\n✅ AI cuma boleh jawab dari data itu\n❌ Jangan janji diskon/ongkir, jangan nebak stok\n➡️ Komplain atau pertanyaan aneh? Oper ke admin\n\nKomdigi juga baru ngingetin: jawaban AI tetap perlu dicek manusia. Jadi sesekali intip chat-nya ya.\n\nMau contoh aturan buat AI-mu? Komen ATURAN 👇\nSimpan dulu biar nggak lupa pas setting.\n\n#aiuntukbisnis #umkmindonesia #whatsappbusiness #tipsumkm #jualanonline #websiteumkm #bisnistangerang #nexorastudio",
+  "scenes": [
+    {"part": "hook", "type": "hook", "dur": 4.0, "kicker": "TOOLS AI UNTUK BISNIS", "text": "Chat dibalas AI, tapi *ngarang?*", "sub": "Cek dulu sebelum ditinggal libur", "caption": "Dibalas cepat belum tentu *dibalas benar*.",
+     "vo": "Chat tokomu dibalas AI? Hati-hati, dia bisa ngarang."},
+    {"part": "masalah", "type": "chat", "dur": 6.0, "messages": [{"text": "Hampers Paket B berapa kak?"}, {"text": "Rp150 ribu, gratis ongkir!", "me": true}, {"text": "Oke, kirim besok ya"}, {"text": "Siap kak, pasti sampai!", "me": true}], "caption": "Nggak dikasih data, AI *nebak sendiri*. Ongkir pun ikut dijanjiin.",
+     "vo": "Pembeli nanya harga, AI jawab gratis ongkir. Padahal kamu nggak pernah janji. Dia cuma nebak."},
+    {"part": "solusi", "type": "hub", "dur": 5.8, "center": "Asisten AI", "centerLabel": "CHAT TOKOMU", "nodes": ["Harga", "Ongkir", "Jadwal libur", "Stok"], "caption": "Kasih AI *contekan resmi*: harga, ongkir, jadwal libur, stok.",
+     "vo": "Kasih AI contekan resmi: harga, ongkir, jadwal libur, sama stok terbaru."},
+    {"part": "penjelasan", "type": "rules", "dur": 7.0, "title": "Aturan main buat AI-mu", "items": [{"tag": "BOLEH", "text": "Jawab dari data resmi"}, {"tag": "JANGAN", "kind": "no", "text": "Janji diskon & ongkir"}, {"tag": "JANGAN", "kind": "no", "text": "Nebak stok & jadwal"}, {"tag": "OPER", "kind": "pass", "text": "Komplain ke admin"}], "caption": "Nggak ada di data? AI jawab *\"aku cek admin dulu ya\"*.",
+     "vo": "Atur juga batasnya. Boleh jawab dari data. Jangan janji diskon atau nebak stok. Komplain? Oper ke kamu."},
+    {"part": "cta", "type": "cta", "dur": 3.4, "button": "Komen ATURAN", "caption": "Mau contoh aturan buat AI-mu? Komen *ATURAN*.",
+     "vo": "Mau contoh aturan buat AI-mu? Komen ATURAN."}
+  ]
+}

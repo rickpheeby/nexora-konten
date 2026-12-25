@@ -193,6 +193,12 @@ body{font-family:P,I,sans-serif;color:var(--silver)}
 .uht{background:none;margin-top:200px}
 .uht span{display:inline-block;padding-bottom:.14em;background:linear-gradient(180deg,#fff 30%,#AEB7C8);-webkit-background-clip:text;color:transparent}
 .uht span.g{background:linear-gradient(180deg,#F1CE84,#B98A3C);-webkit-background-clip:text}
+.rl .rr{display:flex;align-items:center;gap:28px;padding:26px 0;border-bottom:1px solid var(--line);font:500 40px/1.25 P}
+.rl .rr:last-child{border:0}
+.rl .tg{flex:none;width:200px;text-align:center;font:600 28px I;letter-spacing:.08em;padding:14px 0;border-radius:99px;background:var(--gold);color:#070B18}
+.rl .tg.no{background:#E5484D;color:#fff}
+.rl .tg.pass{background:#22305A;color:#E9EDF3;box-shadow:inset 0 0 0 2px rgba(233,237,243,.55)}
+.rl .rr.no span:last-child{color:#C4CAD8}
 .hn{position:absolute;transform-origin:center;white-space:nowrap;font:600 38px I;background:#1B2750;border:1px solid var(--line);padding:22px 32px;border-radius:99px}
 </style></head>
 <body>
@@ -602,6 +608,21 @@ const T = {
       pop(tag, found ? prog(t, end, .35) : prog(t, .2, .35));
       const f = found ? .5 + .5 * Math.sin((t - end) * 7) : 0;
       bt.style.boxShadow = found ? `0 0 0 ${4 + f * 6}px rgba(229,72,77,${.9 - f * .4})` : 'none';
+    };
+  },
+  rules(d, st) {
+    // rulebook card: each row = tag chip (BOLEH / JANGAN / OPER) + text
+    const c = st.appendChild(h(`<div class="card rl">${d.title ? `<div class="lab" style="margin:0 0 10px;font-weight:700;color:#fff">${esc(d.title)}</div>` : ''}</div>`));
+    const rs = d.items.slice(0, 4).map((x) => c.appendChild(h(`<div class="rr ${esc(x.kind || 'yes')}"><span class="tg ${esc(x.kind || 'yes')}">${esc(x.tag)}</span><span>${esc(x.text)}</span></div>`)));
+    const a0 = d.start != null ? d.start : .5;
+    const gap = Math.min(1.1, (d._dur - a0 - 1.2) / Math.max(1, rs.length));
+    return (t) => {
+      show(c, prog(t, 0, .4));
+      rs.forEach((r, i) => {
+        const a = a0 + i * gap, p = prog(t, a, .35);
+        r.style.opacity = eo(p); r.style.transform = `translateX(${(1 - eo(p)) * -60}px)`;
+        pop(r.querySelector('.tg'), prog(t, a + .1, .35));
+      });
     };
   },
   cta(d, st) {

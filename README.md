@@ -57,7 +57,10 @@ Durasi total 20–30 detik, 5–7 scene. Tipe scene (field tambahan):
 | `race` | `slow: {label}`, `fast: {label}`, `title` (default "SINYAL LEMOT"), `item`/`price`/`button`/`note`/`ready` (opsional) — dua HP di sinyal yang sama: kiri masih muter, kanan sudah siap pesan (berlabel ILUSTRASI) |
 | `story` | `handle`, `text` (`*kata*` = emas, ≤ 20 karakter), `sub` (opsional, ≤ 32), `initials`/`from`/`to` (jam, default 1→24)/`goneAt` (detik)/`goneLabel` (default "HILANG")/`goneText` (opsional) — story IG di HP: jam berjalan sampai 24, lalu story hilang |
 | `scroll` | `url`, `kicker`/`title` (hero halaman), `button` (default "Pesan"), `swipes` (default 4), `stamp` (default "BARU KETEMU") — HP dengan halaman panjang yang di-scroll berkali-kali (penghitung "SCROLL 1x…"), tombol pesan baru ketemu kecil di paling bawah lalu ditandai merah |
+| `rules` | `items: [{tag, text, kind?}]` (maks. 4, `text` ≤ 26 karakter; `kind`: `yes` = chip emas (default), `no` = chip merah, `pass` = chip outline), `title`/`start` (opsional) — kartu "aturan main" (mis. BOLEH / JANGAN / OPER) yang muncul baris per baris |
 | `cta` | `button` (mis. "Komen WEBSITE"), `handle` (opsional) |
+
+Setiap scene diberi field `part` (`hook`, `masalah`, `solusi`, `penjelasan`, `cta`) sesuai format 5 bagian: Hook → Masalah & penyebab → Tips/solusi → Penjelasan lebih dalam → CTA (bagian penjelasan boleh dua scene).
 
 Setiap scene juga boleh punya field `vo`: naskah voiceover pria, santai, kira-kira 2,5 kata per detik
 (scene 4 detik ≈ 10 kata). Mesin render mengabaikan field ini; naskahnya dikirim ke pemilik untuk direkam
