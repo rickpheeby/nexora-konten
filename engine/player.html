@@ -523,7 +523,7 @@ const T = {
   scan(d, st) {
     // an AI "reads" the shop's info: a beam sweeps down, each row resolves to found (gold) or missing (red)
     const miss = d.mode === 'miss';
-    const c = st.appendChild(h(`<div class="card scn${miss ? ' miss' : ''}"><div class="sh"><i><svg width="40" height="40" viewBox="0 0 24 24"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z" fill="#070B18"/></svg></i><b>${esc(d.title || 'AI baca info tokomu')}</b></div></div>`));
+    const c = st.appendChild(h(`<div class="card scn${miss ? ' miss' : ''}"><div class="sh"><i>${d.icon === 'search' ? '<svg width="40" height="40" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5" fill="none" stroke="#070B18" stroke-width="2.8"/><path d="M15 15l6 6" stroke="#070B18" stroke-width="2.8" stroke-linecap="round"/></svg>' : '<svg width="40" height="40" viewBox="0 0 24 24"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z" fill="#070B18"/></svg>'}</i><b>${esc(d.title || 'AI baca info tokomu')}</b></div></div>`));
     const rs = (d.rows || []).slice(0, 4).map((r) => c.appendChild(h(`<div class="sr2"><div><small>${esc(r[0])}</small><b>${esc(r[1])}</b></div><u>${miss ? '✕' : '✓'}</u></div>`)));
     const beam = c.appendChild(h('<div class="beam"></div>'));
     const a0 = .5, gap = Math.min(d.gap || .8, (d._dur - a0 - 1.2) / Math.max(1, rs.length));

@@ -1,0 +1,23 @@
+{
+  "title": "Kami nggak mulai dari desain",
+  "pillar": "behind-the-scenes NEXORA",
+  "post_at": "2026-12-26T19:00:00",
+  "caption": "Kami nggak mulai bikin website dari desain. 👀\n\nBanyak website kelihatan cantik, tapi pembeli tetap nanya di chat: harganya berapa, kirim ke mana, pesannya lewat mana. Penyebabnya sering sama: desain dibikin duluan, teksnya cuma ditempel belakangan.\n\nDi NEXORA, urutannya kami balik:\n1️⃣ Kumpulin pertanyaan yang paling sering masuk di chat\n2️⃣ Tiap pertanyaan jadi satu bagian halaman\n3️⃣ Baru setelah itu didesain\n\nJadi pembeli bisa nemu jawabannya sendiri, tanpa harus nanya dulu.\n\nMau daftar pertanyaan buat teks websitemu? Komen TEKS 👇\nSimpan dulu buat pas kamu mulai bikin website.\n\n#websiteumkm #umkmindonesia #behindthescenes #jasawebsite #umkmjakarta #bisnistangerang #nexorastudio",
+  "scenes": [
+    {"part": "hook", "type": "hook", "dur": 3.6, "kicker": "BEHIND THE SCENES NEXORA", "text": "Kami nggak mulai dari *desain*", "sub": "Ini yang kami kerjakan duluan", "caption": "Website cantik belum tentu *bikin orang pesan*.",
+     "vo": "Bikin website, kami nggak mulai dari desain."},
+    {"part": "masalah", "type": "scan", "dur": 5.6, "mode": "miss", "icon": "search", "title": "Pembeli cari info di webmu", "rows": [["Harga", "Nggak ketemu"], ["Area kirim", "Nggak ketemu"], ["Cara pesan", "Nggak ketemu"]], "caption": "Desain dulu, teks belakangan. Cantik, tapi *info penting kelewat*.",
+     "vo": "Desain duluan, teksnya jadi tempelan. Pembeli cari harga atau cara pesan, nggak ketemu."},
+    {"part": "solusi", "type": "chat", "dur": 5.4, "badge": {"from": 1, "to": 4, "label": "PERTANYAAN"}, "messages": [{"text": "Harganya berapa kak?"}, {"text": "Bisa kirim ke Cikupa?"}, {"text": "Pesannya lewat mana?"}, {"text": "Buka sampai jam berapa?"}], "caption": "Kami mulai dari *chat pembelimu*: pertanyaan yang paling sering masuk.",
+     "vo": "Kami mulai dari chat pembelimu. Pertanyaan yang paling sering, itu bahan teksnya."},
+    {"part": "penjelasan", "type": "build", "dur": 8.0, "url": "bisnismu.id", "wireLabel": "PERTANYAAN", "doneLabel": "JADI TEKS", "blocks": [
+      {"kind": "hero", "label": "Jual apa?", "kicker": "KUE KERING RUMAHAN", "text": "Toples fresh, dikirim tiap hari"},
+      {"kind": "rows", "label": "Berapa harganya?", "rows": [["Toples 500 g", "Rp85rb"], ["Paket 3 toples", "Rp240rb"]]},
+      {"kind": "rows", "label": "Kirim ke mana? Buka jam?", "rows": [["Area kirim", "Jakarta–Tangerang"], ["Jam buka", "08.00–20.00"]]},
+      {"kind": "btn", "label": "Pesannya gimana?", "text": "Pesan via WhatsApp"}
+    ], "caption": "Tiap pertanyaan jadi *satu bagian halaman*. Baru setelah itu didesain.",
+     "vo": "Tiap pertanyaan jadi satu bagian halaman. Jual apa, harga, kirim ke mana, cara pesan. Baru didesain."},
+    {"part": "cta", "type": "cta", "dur": 4.0, "button": "Komen TEKS", "handle": "@nexora_website", "caption": "Mau daftar pertanyaan buat teks webmu? Komen *TEKS*.",
+     "vo": "Mau daftar pertanyaannya? Komen TEKS, nanti kami kirim."}
+  ]
+}
